@@ -2,9 +2,9 @@
 
 # openQR
 
-**Ad-Free · Login-Free · Watermark-Free**
+**Ad-Free · Login-Free · Offline-First · Privacy-Focused**
 
-A fast, modern, and privacy-first QR code generator that runs entirely in your browser.
+A fast, modern, and privacy-first QR code generator and reader that runs entirely in your browser.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-white.svg)](LICENSE)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
@@ -19,9 +19,9 @@ A fast, modern, and privacy-first QR code generator that runs entirely in your b
 
 ## What is openQR?
 
-Most QR generators force you through ads, account signups, and paywalls just to download a clean image. openQR eliminates all of that.
+Most QR tools force you through ads, account signups, and paywalls just to download a clean image or scan a code. openQR eliminates all of that.
 
-Type a URL or text → get a QR code → customize it → download it. No account. No ads. No watermarks. Everything happens locally in your browser — your data never touches a server.
+Generate customizable QR codes (solid or linear gradient, 6 dot styles, center logo), export as PNG or SVG, share configurations via URL, and scan QR codes via live camera or image upload — all locally in your browser with full offline PWA support.
 
 ---
 
@@ -29,39 +29,40 @@ Type a URL or text → get a QR code → customize it → download it. No accoun
 
 | Feature | Details |
 |---|---|
-| ⚡ Instant generation | QR renders in real-time as you type |
-| 🎨 Color picker | Choose from presets or any custom hex color |
+| ⚡ Instant generation | QR codes render in real-time as you type |
+| 🎨 Solid & Gradient colors | 8 solid presets, 5 linear gradient presets, custom color pickers, rotation angles, and low-contrast warnings |
 | 🔵 Dot styles | 6 styles — Rounded, Square, Dots, Classy, Classy+, Extra-Rounded |
 | 🖼 Logo embedding | Upload any image and embed it in the center of the QR |
-| 📥 PNG download | Export a clean, high-quality PNG — watermark-free |
+| 📥 PNG & SVG export | Export raster PNG or scalable vector SVG with descriptive filenames, watermark-free |
+| 📷 QR Scanner / Reader | Scan via live camera (with device switching) or local image upload (PNG, JPG, JPEG, WEBP) |
+| 🔗 Share via URL | Encode QR content and styling into shareable query parameters without a backend |
+| 🌗 Dark & Light theme | System-aware theme with manual toggle and `localStorage` persistence |
+| 📱 Installable PWA | Self-hosted dependencies and service worker caching for offline generation and image scanning |
 | 🔒 100% client-side | Zero server, zero database, zero data collection |
-| 📱 Responsive | Works on all screen sizes down to 320px |
 
 ---
 
-
 ## Tech Stack
 
-- **HTML5** — structure
-- **CSS3** — styling, animations, responsive layout
-- **Vanilla JavaScript** — zero frameworks, zero build tools
-- **[qr-code-styling](https://github.com/kozakdenys/qr-code-styling)** *(MIT)* — QR generation with gradient, dot style, and logo support
-- **[Lucide Icons](https://lucide.dev)** — clean, consistent iconography
+- **HTML5 & CSS3** — Semantic markup, CSS custom properties (`[data-theme]`), responsive layout down to 320px
+- **Vanilla JavaScript** — Modular scripts under `js/` with zero frameworks and zero build steps
+- **[qr-code-styling](https://github.com/kozakdenys/qr-code-styling)** *(MIT, self-hosted)* — QR generation with gradient, dot style, logo, PNG, and SVG support
+- **[jsQR](https://github.com/cozmo/jsQR)** *(Apache-2.0, self-hosted)* — Pure JS QR decoding fallback alongside native `BarcodeDetector`
+- **[Lucide Icons](https://lucide.dev)** *(ISC, self-hosted)* — Consistent outline iconography
 
 ---
 
 ## Getting Started
 
-No install. No build step. No dependencies to manage.
+No install. No build step.
 
-**Option 1 — Just open it:**
+**1. Clone the repository:**
 ```bash
-git clone https://github.com/raigenlabs/openqr.git
-cd openqr
-# open index.html in any browser
+git clone https://github.com/raigenlabs/openQR.git
+cd openQR
 ```
 
-**Option 2 — Use a local server (recommended for file uploads):**
+**2. Run a local server (recommended for PWA, service worker, and camera access):**
 ```bash
 # with Python
 python3 -m http.server 3000
@@ -72,78 +73,82 @@ npx serve .
 
 Then visit `http://localhost:3000` in your browser.
 
+> **Note on `file://`:** Opening `index.html` directly via `file://` works for basic QR generation and image scanning, but Service Worker registration, PWA installation, and camera access require `https://` or `http://localhost`.
+
 ---
 
-## How It Works
+## PWA & Offline Capabilities
 
-```
-User types URL / text
-        ↓
-JavaScript captures input
-        ↓
-qr-code-styling generates QR in canvas
-        ↓
-Customizations (color, dot style, logo) applied in real-time
-        ↓
-User downloads PNG — locally, no upload needed
-```
+After your first visit over HTTPS (or `localhost`), `service-worker.js` caches the HTML, CSS, JavaScript modules, icons, and self-hosted runtime libraries (`qr-code-styling.js`, `jsQR.min.js`, `lucide.min.js`).
+
+Once cached:
+- **Works offline:** App startup, QR generation, customization, PNG/SVG export, and local image scanning all work without network access.
+- **Installable:** Supported browsers display an **Install App** button in the header and allow standalone installation via `manifest.json`.
+- **Online/Offline indicator:** The header displays live connectivity status.
+
+---
+
+## Scanner Compatibility
+
+- **Image Upload (PNG, JPG, JPEG, WEBP):** Works across modern desktop and mobile browsers using native `BarcodeDetector` when available and `jsQR` as a universal fallback.
+- **Live Camera:** Uses `navigator.mediaDevices.getUserMedia` with rear-camera preference (`facingMode: { ideal: 'environment' }`) and multi-camera switching. Requires HTTPS (or `localhost`) and user permission.
+- **Safety:** Scanned URLs are never opened automatically; only validated `http:` / `https:` links show an explicit **Open Link** action.
+
+---
+
+## Privacy Guarantees
+
+- All QR generation, rendering, exporting, and scanning happen strictly in your browser.
+- Uploaded logos and scanned images are never transmitted to any server.
+- Share URLs never include uploaded base64 logo data.
+- The only optional external network request is fetching the public GitHub repository star count when online (and fetching optional Google Font `Manrope`, which gracefully falls back to `system-ui` offline).
 
 ---
 
 ## Project Structure
 
-```
+```text
 openQR
 ├── .gitignore
+├── CONTRIBUTING.md
 ├── LICENSE
 ├── README.md
 ├── favicon.ico
 ├── index.html
-├── script.js
+├── manifest.json
+├── offline.html
+├── service-worker.js
 ├── styles.css
-└── wireframe.tldr
+├── wireframe.tldr
+├── assets/
+│   ├── icons/
+│   │   ├── icon-192.png
+│   │   ├── icon-512-maskable.png
+│   │   └── icon-512.png
+│   └── libraries/
+│       ├── jsQR.min.js
+│       ├── lucide.min.js
+│       └── qr-code-styling.js
+└── js/
+    ├── app.js
+    ├── pwa.js
+    ├── qr-export.js
+    ├── qr-generator.js
+    ├── qr-scanner.js
+    ├── share.js
+    └── theme.js
 ```
-
-The entire project intentionally lives in a single `index.html` to keep it lightweight, portable, and dependency-free.
-
----
-
-## Connect to Your GitHub Stars
-
-To show live star count in the header badge, find this line in `index.html`:
-
-```js
-<span id="starCount">0</span>
-```
-
-And add this fetch call right after `lucide.createIcons();` in the script:
-
-```js
-fetch('https://api.github.com/repos/YOUR_USERNAME/openqr')
-  .then(res => res.json())
-  .then(data => {
-    document.getElementById('starCount').textContent =
-      data.stargazers_count >= 1000
-        ? (data.stargazers_count / 1000).toFixed(1) + 'k'
-        : data.stargazers_count;
-  })
-  .catch(() => {
-    document.getElementById('starCount').textContent = '0';
-  });
-```
-
-Replace `YOUR_USERNAME` with your actual GitHub username.
 
 ---
 
 ## Roadmap
 
-- [ ] SVG export support
-- [ ] Gradient QR color options
-- [ ] QR code scanning / reader mode
-- [ ] Share via URL (encode data in query string)
-- [ ] Dark / light theme toggle
-- [ ] PWA support (offline-first)
+- [x] SVG export support
+- [x] Gradient QR color options
+- [x] QR code scanning / reader mode (camera & image upload)
+- [x] Share via URL (encode data in query string)
+- [x] Dark / light theme toggle
+- [x] PWA support (offline-first with self-hosted dependencies)
 
 ---
 

@@ -1,255 +1,422 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 
 <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>openQR — Ad-Free QR Generator</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link
-        href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Outfit:wght@300;400;500;600&display=swap"
-        rel="stylesheet">
-    <script src="https://unpkg.com/qr-code-styling@1.6.0-rc.1/lib/qr-code-styling.js"></script>
-    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="openQR — Free, private, offline-first QR code generator and reader." />
+    <meta name="theme-color" content="#EEEEEC" />
+    <title>openQR — Private, Offline-First QR Toolkit</title>
+
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem('openqr-theme');
+                var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+                var theme = (saved === 'light' || saved === 'dark') ? saved : (prefersDark ? 'dark' : 'light');
+                document.documentElement.setAttribute('data-theme', theme);
+                var meta = document.querySelector('meta[name="theme-color"]');
+                if (meta) meta.setAttribute('content', theme === 'dark' ? '#181817' : '#EEEEEC');
+            } catch (e) {}
+        })();
+    </script>
+
+    <link rel="manifest" href="manifest.json" />
+    <link rel="icon" href="favicon.ico" type="image/x-icon" />
+    <link rel="apple-touch-icon" href="assets/icons/icon-192.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="styles.css" />
-    <link rel="icon" href="favicon.ico" type="image/x-icon">
+
+    <script defer src="assets/libraries/qr-code-styling.js"></script>
+    <script defer src="assets/libraries/jsQR.min.js"></script>
+    <script defer src="assets/libraries/lucide.min.js"></script>
+    <script defer src="js/theme.js"></script>
+    <script defer src="js/qr-generator.js"></script>
+    <script defer src="js/qr-export.js"></script>
+    <script defer src="js/qr-scanner.js"></script>
+    <script defer src="js/share.js"></script>
+    <script defer src="js/pwa.js"></script>
+    <script defer src="js/app.js"></script>
 </head>
 
 <body>
+    <div class="page-frame">
 
-    <!-- ── HEADER ── -->
-    <header>
-        <div class="logo">openQR</div>
-        <a class="github-badge" href="https://github.com/raigenlabs/openQR" target="_blank" rel="noopener">
-            <span class="gh-logo">
-                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                    <path
-                        d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z" />
-                </svg>
-            </span>
-            <span class="gh-divider"></span>
-            <span class="star-row">
-                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                    <path
-                        d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
-                </svg>
-                <span id="starCount">0</span>
-            </span>
-        </a>
-    </header>
+        <!-- ── SHEET 1: HEADER & WORKSPACE ── -->
+        <section class="sheet sheet--gray sheet--hero">
+            <header class="site-header">
+                <div class="brand-group">
+                    <a class="logo-mark" href="./" aria-label="openQR home">
+                        <span>openQR</span>
+                    </a>
+                    <span class="net-status" id="netStatus" data-online="true" aria-live="polite">
+                        <span class="net-dot" aria-hidden="true"></span>
+                        <span id="netStatusText">Online</span>
+                    </span>
+                </div>
 
-    <!-- ── MAIN QR ── -->
-    <main>
-        <div class="morph-box state-pill" id="morphBox">
+                <nav class="mode-nav" role="tablist" aria-label="Workspace mode">
+                    <button class="mode-tab" id="tabGenerate" role="tab" type="button" aria-selected="true"
+                        aria-controls="generatePanel">
+                        <i data-lucide="qr-code" style="width:14px;height:14px;"></i>
+                        <span>Generate</span>
+                    </button>
+                    <button class="mode-tab" id="tabScan" role="tab" type="button" aria-selected="false"
+                        aria-controls="scanPanel">
+                        <i data-lucide="scan-line" style="width:14px;height:14px;"></i>
+                        <span>Scan</span>
+                    </button>
+                </nav>
 
-            <div class="pill-row" id="pillRow">
-                <input class="pill-input" id="pillInput" type="text" placeholder="Enter link or text..."
-                    autocomplete="off" />
-                <button class="pill-btn" id="pillBtn" aria-label="Generate QR">
-                    <i data-lucide="arrow-up" style="width:16px;height:16px;stroke-width:2.5;"></i>
-                </button>
-            </div>
+                <div class="header-actions">
+                    <button class="pill-btn-light" id="installAppBtn" type="button" hidden>
+                        <i data-lucide="download" style="width:14px;height:14px;"></i>
+                        <span>Install App</span>
+                    </button>
 
-            <div class="qr-layout" id="qrLayout">
+                    <button class="pill-btn-light pill-btn-light--icon" id="themeToggleBtn" type="button"
+                        aria-label="Switch to dark theme" aria-pressed="false">
+                        <span data-theme-icon="moon">
+                            <i data-lucide="moon" style="width:14px;height:14px;"></i>
+                        </span>
+                        <span data-theme-icon="sun" style="display:none;">
+                            <i data-lucide="sun" style="width:14px;height:14px;"></i>
+                        </span>
+                    </button>
 
-                <div class="qr-main">
-                    <div class="qr-canvas-wrap" id="qrWrap">
-                        <div class="qr-placeholder" id="qrPlaceholder">
-                            <div class="ph-grid">
-                                <div class="ph-cell"></div>
-                                <div class="ph-cell"></div>
-                                <div class="ph-cell" style="opacity:0"></div>
-                                <div class="ph-cell"></div>
-                                <div class="ph-cell"></div>
-                                <div class="ph-cell"></div>
-                                <div class="ph-cell" style="opacity:0"></div>
-                                <div class="ph-cell"></div>
-                                <div class="ph-cell" style="opacity:0"></div>
-                                <div class="ph-cell"></div>
-                                <div class="ph-cell" style="opacity:0"></div>
-                                <div class="ph-cell"></div>
-                                <div class="ph-cell"></div>
-                                <div class="ph-cell"></div>
-                                <div class="ph-cell" style="opacity:0"></div>
-                                <div class="ph-cell"></div>
-                                <div class="ph-cell" style="opacity:0"></div>
-                                <div class="ph-cell"></div>
-                                <div class="ph-cell" style="opacity:0"></div>
-                                <div class="ph-cell"></div>
-                                <div class="ph-cell"></div>
-                                <div class="ph-cell"></div>
-                                <div class="ph-cell" style="opacity:0"></div>
-                                <div class="ph-cell"></div>
-                                <div class="ph-cell"></div>
-                            </div>
-                            <p>QR PREVIEW</p>
-                        </div>
-                        <div id="qrCodeEl" style="display:none;align-items:center;justify-content:center;"></div>
-                        <div class="logo-badge" id="logoBadge"><img id="logoPreview" src="" alt="" /></div>
-                    </div>
+                    <a class="pill-btn-light" href="https://github.com/raigenlabs/openQR" target="_blank"
+                        rel="noopener noreferrer" aria-label="openQR on GitHub">
+                        <i data-lucide="github" style="width:14px;height:14px;"></i>
+                        <span class="gh-divider" aria-hidden="true"></span>
+                        <span class="star-row">
+                            <i data-lucide="star" style="width:12px;height:12px;"></i>
+                            <span id="starCount">0</span>
+                        </span>
+                    </a>
+                </div>
+            </header>
 
-                    <div class="qr-edit-row">
-                        <input class="qr-edit-input" id="qrEditInput" type="text" placeholder="Enter link or text..."
-                            autocomplete="off" />
-                        <button class="qr-edit-go" id="qrEditGo" aria-label="Update QR">
-                            <i data-lucide="chevron-right" style="width:14px;height:14px;stroke-width:3;"></i>
+            <main class="sheet-inner">
+                <div class="hero-intro">
+                    <h1 class="hero-heading">
+                        Create &amp; scan <span class="soft">QR codes, privately.</span>
+                    </h1>
+                    <p class="hero-sub">
+                        Ad-free, login-free, and offline-capable. Everything runs locally in your browser.
+                    </p>
+                </div>
+
+                <!-- ── GENERATE MODE ── -->
+                <div class="workspace-panel" id="generatePanel" role="tabpanel" aria-labelledby="tabGenerate">
+                    <div class="input-pill-bar">
+                        <label class="sr-only" for="qrDataInput">QR content</label>
+                        <input id="qrDataInput" type="text" placeholder="Enter URL or text..." autocomplete="off" />
+                        <button class="input-pill-go" id="qrGenerateBtn" type="button" aria-label="Generate QR code">
+                            <i data-lucide="arrow-up-right" style="width:16px;height:16px;"></i>
                         </button>
                     </div>
-                </div>
 
-                <div class="qr-controls">
-
-                    <button class="ctrl-btn" id="logoBtn" data-tip="Add Logo">
-                        <i data-lucide="image-plus" style="width:16px;height:16px;"></i>
-                        <input type="file" id="logoFileInput" accept="image/*" />
-                    </button>
-
-                    <button class="ctrl-btn" id="colorBtn" data-tip="QR Color">
-                        <i data-lucide="palette" style="width:16px;height:16px;"></i>
-                    </button>
-
-                    <button class="ctrl-btn" id="dotBtn" data-tip="Dot Style">
-                        <i data-lucide="grid-2x2" style="width:16px;height:16px;"></i>
-                    </button>
-
-                    <button class="ctrl-btn" id="downloadBtn" data-tip="Download PNG">
-                        <i data-lucide="download" style="width:16px;height:16px;"></i>
-                    </button>
-
-                    <div class="dot-popover" id="dotPopover">
-                        <div class="dot-opt sel" data-style="rounded">Rounded</div>
-                        <div class="dot-opt" data-style="square">Square</div>
-                        <div class="dot-opt" data-style="dots">Dots</div>
-                        <div class="dot-opt" data-style="classy">Classy</div>
-                        <div class="dot-opt" data-style="classy-rounded">Classy+</div>
-                        <div class="dot-opt" data-style="extra-rounded">Extra</div>
+                    <div class="shared-banner" id="sharedBanner" hidden>
+                        <span>Loaded from a shared URL.</span>
+                        <button class="text-link-btn" id="clearSharedBtn" type="button">Clear URL params</button>
                     </div>
 
-                    <div class="color-popover" id="colorPopover">
-                        <label>QR COLOR</label>
-                        <div class="color-swatch-row">
-                            <div class="swatch sel" data-color="#f0f0f0" style="background:#f0f0f0"></div>
-                            <div class="swatch" data-color="#ffffff" style="background:#ffffff"></div>
-                            <div class="swatch" data-color="#60a0ff" style="background:#60a0ff"></div>
-                            <div class="swatch" data-color="#3ddc84" style="background:#3ddc84"></div>
-                            <div class="swatch" data-color="#f0c040" style="background:#f0c040"></div>
-                            <div class="swatch" data-color="#ff6b6b" style="background:#ff6b6b"></div>
-                            <div class="swatch" data-color="#c084fc" style="background:#c084fc"></div>
-                            <div class="swatch" data-color="#fb923c" style="background:#fb923c"></div>
+                    <div class="generator-grid">
+                        <!-- Preview & Export -->
+                        <div class="preview-column">
+                            <div class="qr-stage" id="qrStage">
+                                <div class="qr-placeholder" id="qrPlaceholder">
+                                    <div class="ph-grid" aria-hidden="true">
+                                        <div class="ph-cell"></div>
+                                        <div class="ph-cell"></div>
+                                        <div class="ph-cell" style="opacity:0"></div>
+                                        <div class="ph-cell"></div>
+                                        <div class="ph-cell"></div>
+                                        <div class="ph-cell"></div>
+                                        <div class="ph-cell" style="opacity:0"></div>
+                                        <div class="ph-cell"></div>
+                                        <div class="ph-cell" style="opacity:0"></div>
+                                        <div class="ph-cell"></div>
+                                        <div class="ph-cell" style="opacity:0"></div>
+                                        <div class="ph-cell"></div>
+                                        <div class="ph-cell"></div>
+                                        <div class="ph-cell"></div>
+                                        <div class="ph-cell" style="opacity:0"></div>
+                                        <div class="ph-cell"></div>
+                                        <div class="ph-cell" style="opacity:0"></div>
+                                        <div class="ph-cell"></div>
+                                        <div class="ph-cell" style="opacity:0"></div>
+                                        <div class="ph-cell"></div>
+                                        <div class="ph-cell"></div>
+                                        <div class="ph-cell"></div>
+                                        <div class="ph-cell" style="opacity:0"></div>
+                                        <div class="ph-cell"></div>
+                                        <div class="ph-cell"></div>
+                                    </div>
+                                    <p>QR Preview</p>
+                                </div>
+                                <div class="qr-code-mount" id="qrCodeEl" hidden></div>
+                            </div>
+
+                            <div class="contrast-warning" id="contrastWarning" role="alert" hidden>
+                                <i data-lucide="alert-triangle" style="width:15px;height:15px;flex-shrink:0;margin-top:1px;"></i>
+                                <span id="contrastWarningText"></span>
+                            </div>
+
+                            <div class="export-bar">
+                                <div class="export-row">
+                                    <div class="format-switch" role="group" aria-label="Export format">
+                                        <button class="format-btn" type="button" data-format="png" aria-pressed="true">PNG</button>
+                                        <button class="format-btn" type="button" data-format="svg" aria-pressed="false">SVG</button>
+                                    </div>
+                                    <button class="pill-btn-dark" id="downloadMainBtn" type="button" disabled>
+                                        Download PNG
+                                    </button>
+                                </div>
+                                <div class="export-quick-row">
+                                    <button class="pill-btn-secondary" id="downloadPngBtn" type="button" disabled>
+                                        <i data-lucide="image" style="width:14px;height:14px;"></i>
+                                        <span>PNG</span>
+                                    </button>
+                                    <button class="pill-btn-secondary" id="downloadSvgBtn" type="button" disabled>
+                                        <i data-lucide="file-code" style="width:14px;height:14px;"></i>
+                                        <span>SVG</span>
+                                    </button>
+                                    <button class="pill-btn-secondary" id="shareBtn" type="button" disabled>
+                                        <i data-lucide="share-2" style="width:14px;height:14px;"></i>
+                                        <span>Share URL</span>
+                                    </button>
+                                </div>
+                            </div>
                         </div>
-                        <div class="color-custom-row">
-                            <input type="color" id="customColorPicker" value="#f0f0f0" />
-                            <span>Custom</span>
+
+                        <!-- Customization Panel -->
+                        <div class="controls-column">
+                            <div class="control-group">
+                                <div class="control-header">
+                                    <span class="control-label">Color Mode</span>
+                                    <div class="segmented-control" role="group" aria-label="Color mode">
+                                        <button class="seg-btn" id="modeSolidBtn" type="button" aria-pressed="true">Solid</button>
+                                        <button class="seg-btn" id="modeGradientBtn" type="button" aria-pressed="false">Gradient</button>
+                                    </div>
+                                </div>
+
+                                <div class="solid-panel" id="solidPanel">
+                                    <div class="swatch-row">
+                                        <button class="swatch sel" type="button" data-color="#1B1B1B" style="background:#1B1B1B" aria-label="Charcoal"></button>
+                                        <button class="swatch" type="button" data-color="#334155" style="background:#334155" aria-label="Slate"></button>
+                                        <button class="swatch" type="button" data-color="#2563EB" style="background:#2563EB" aria-label="Blue"></button>
+                                        <button class="swatch" type="button" data-color="#059669" style="background:#059669" aria-label="Emerald"></button>
+                                        <button class="swatch" type="button" data-color="#D97706" style="background:#D97706" aria-label="Amber"></button>
+                                        <button class="swatch" type="button" data-color="#DC2626" style="background:#DC2626" aria-label="Red"></button>
+                                        <button class="swatch" type="button" data-color="#7C3AED" style="background:#7C3AED" aria-label="Violet"></button>
+                                        <button class="swatch" type="button" data-color="#DB2777" style="background:#DB2777" aria-label="Pink"></button>
+                                        <label class="color-input-pill">
+                                            <input type="color" id="customColorPicker" value="#1B1B1B" aria-label="Custom solid color" />
+                                            <span>Custom</span>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="gradient-panel" id="gradientPanel" hidden>
+                                    <div class="gradient-presets">
+                                        <button class="grad-preset-btn sel" type="button" data-start="#4F46E5" data-end="#06B6D4" data-rot="45">
+                                            <span class="grad-dot" style="background:linear-gradient(45deg,#4F46E5,#06B6D4)"></span>
+                                            <span>Indigo → Cyan</span>
+                                        </button>
+                                        <button class="grad-preset-btn" type="button" data-start="#7C3AED" data-end="#EC4899" data-rot="45">
+                                            <span class="grad-dot" style="background:linear-gradient(45deg,#7C3AED,#EC4899)"></span>
+                                            <span>Purple → Pink</span>
+                                        </button>
+                                        <button class="grad-preset-btn" type="button" data-start="#2563EB" data-end="#7C3AED" data-rot="135">
+                                            <span class="grad-dot" style="background:linear-gradient(135deg,#2563EB,#7C3AED)"></span>
+                                            <span>Blue → Violet</span>
+                                        </button>
+                                        <button class="grad-preset-btn" type="button" data-start="#059669" data-end="#0891B2" data-rot="90">
+                                            <span class="grad-dot" style="background:linear-gradient(90deg,#059669,#0891B2)"></span>
+                                            <span>Emerald → Cyan</span>
+                                        </button>
+                                        <button class="grad-preset-btn" type="button" data-start="#EA580C" data-end="#DB2777" data-rot="45">
+                                            <span class="grad-dot" style="background:linear-gradient(45deg,#EA580C,#DB2777)"></span>
+                                            <span>Orange → Pink</span>
+                                        </button>
+                                    </div>
+
+                                    <div class="gradient-pickers-row">
+                                        <label class="color-input-pill">
+                                            <input type="color" id="gradStartPicker" value="#4F46E5" aria-label="Gradient start color" />
+                                            <span>Start</span>
+                                        </label>
+                                        <label class="color-input-pill">
+                                            <input type="color" id="gradEndPicker" value="#06B6D4" aria-label="Gradient end color" />
+                                            <span>End</span>
+                                        </label>
+                                    </div>
+
+                                    <div class="rotation-row" role="group" aria-label="Gradient direction">
+                                        <button class="rot-btn" type="button" data-rot="0">0°</button>
+                                        <button class="rot-btn sel" type="button" data-rot="45">45°</button>
+                                        <button class="rot-btn" type="button" data-rot="90">90°</button>
+                                        <button class="rot-btn" type="button" data-rot="135">135°</button>
+                                        <button class="rot-btn" type="button" data-rot="180">180°</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="control-group">
+                                <div class="control-header">
+                                    <span class="control-label">Dot Style</span>
+                                </div>
+                                <div class="dot-grid" role="group" aria-label="QR dot style">
+                                    <button class="dot-opt sel" type="button" data-style="rounded">Rounded</button>
+                                    <button class="dot-opt" type="button" data-style="square">Square</button>
+                                    <button class="dot-opt" type="button" data-style="dots">Dots</button>
+                                    <button class="dot-opt" type="button" data-style="classy">Classy</button>
+                                    <button class="dot-opt" type="button" data-style="classy-rounded">Classy+</button>
+                                    <button class="dot-opt" type="button" data-style="extra-rounded">Extra</button>
+                                </div>
+                            </div>
+
+                            <div class="control-group">
+                                <div class="control-header">
+                                    <span class="control-label">Center Logo</span>
+                                </div>
+                                <div class="logo-row">
+                                    <label class="file-pill-label">
+                                        <i data-lucide="image-plus" style="width:14px;height:14px;"></i>
+                                        <span>Upload Logo</span>
+                                        <input type="file" id="logoFileInput" accept="image/*" />
+                                    </label>
+                                    <div class="logo-thumb-wrap" id="logoThumbWrap" hidden>
+                                        <img id="logoPreview" alt="Uploaded logo preview" />
+                                        <button class="text-link-btn" id="clearLogoBtn" type="button">Remove</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ── SCAN MODE ── -->
+                <div class="workspace-panel" id="scanPanel" role="tabpanel" aria-labelledby="tabScan" hidden>
+                    <div class="scanner-grid">
+                        <!-- Live Camera -->
+                        <div class="scanner-pane">
+                            <span class="control-label">Live Camera</span>
+                            <div class="scanner-stage" id="scannerStage">
+                                <video id="scannerVideo" playsinline muted></video>
+                                <div class="scanner-empty">
+                                    <i data-lucide="camera" style="width:24px;height:24px;"></i>
+                                    <span>Camera stays off until you start scanning.</span>
+                                </div>
+                            </div>
+                            <div class="scanner-actions">
+                                <button class="pill-btn-dark" id="startCameraBtn" type="button">
+                                    <i data-lucide="video" style="width:14px;height:14px;"></i>
+                                    <span>Start Camera</span>
+                                </button>
+                                <button class="pill-btn-secondary" id="stopCameraBtn" type="button" hidden>
+                                    <i data-lucide="video-off" style="width:14px;height:14px;"></i>
+                                    <span>Stop Camera</span>
+                                </button>
+                                <select class="camera-select" id="cameraSelect" aria-label="Select camera" hidden></select>
+                            </div>
+                        </div>
+
+                        <!-- Image Upload -->
+                        <div class="scanner-pane">
+                            <span class="control-label">Image Upload</span>
+                            <label class="dropzone" id="scanDropzone">
+                                <i data-lucide="upload" style="width:24px;height:24px;"></i>
+                                <p>Drop a QR image or click to browse</p>
+                                <span>PNG, JPG, JPEG, or WEBP — decoded locally</span>
+                                <input type="file" id="scanImageInput" accept="image/png,image/jpeg,image/webp" />
+                            </label>
                         </div>
                     </div>
 
+                    <div class="scan-error-box" id="scanErrorBox" role="alert" hidden></div>
+
+                    <div class="scan-result-box" id="scanResultBox" hidden>
+                        <div class="control-header" style="margin-bottom:0;">
+                            <span class="control-label">Decoded Content</span>
+                        </div>
+                        <div class="scan-result-text" id="scanResultText"></div>
+                        <div class="scanner-actions">
+                            <button class="pill-btn-dark" id="copyScanBtn" type="button">
+                                <i data-lucide="copy" style="width:14px;height:14px;"></i>
+                                <span>Copy Result</span>
+                            </button>
+                            <a class="pill-btn-secondary" id="openScanLinkBtn" target="_blank"
+                                rel="noopener noreferrer" hidden>
+                                <i data-lucide="external-link" style="width:14px;height:14px;"></i>
+                                <span>Open Link</span>
+                            </a>
+                        </div>
+                    </div>
                 </div>
-            </div>
+            </main>
+        </section>
 
-        </div>
-    </main>
-
-    <!-- ── INFO SECTION ── -->
-    <section class="info-section">
-        <div class="info-inner">
-
-            <div class="info-headline">
-                <div class="info-tag">
-                    <i data-lucide="sparkles" style="width:12px;height:12px;"></i>
-                    INTRODUCING
+        <!-- ── SHEET 2: INFO & CAPABILITIES ── -->
+        <section class="sheet sheet--white sheet--info">
+            <div class="sheet-inner">
+                <div class="info-header">
+                    <span class="sticker-tag">100% Client-Side</span>
+                    <h2 class="info-heading">
+                        Everything you need, <span class="soft">nothing tracking you.</span>
+                    </h2>
+                    <p class="info-sub">
+                        OpenQR generates and reads QR codes directly inside your browser. No ads, no accounts, no watermarks, and no server uploads.
+                    </p>
                 </div>
-                <h2>OpenQR — Ad-Free &amp; Login-Free<br />QR Code Generator</h2>
-                <p class="info-sub">
-                    OpenQR is a fast, modern, and privacy-focused QR code generator built for simplicity.
-                    Create fully customizable QR codes instantly — with no ads, no sign-up, and no watermarks.
-                    Everything runs directly in your browser, so your data stays private and secure.
-                </p>
-            </div>
 
-            <div class="info-divider"></div>
-
-            <div class="info-features-block">
-                <div class="features-label">
-                    <i data-lucide="layers" style="width:16px;height:16px;"></i>
-                    What Makes OpenQR Different?
+                <div class="hairline-divider">
+                    <span class="sticker-tag">Capabilities</span>
                 </div>
+
                 <div class="features-grid">
-
-                    <div class="feat-card">
-                        <div class="feat-icon-wrap">
-                            <i data-lucide="zap" style="width:16px;height:16px;"></i>
-                        </div>
-                        <div>
-                            <div class="feat-title">Instant Generation</div>
-                            <div class="feat-desc">QR codes render in real-time as you type, zero delay.</div>
-                        </div>
+                    <div class="feature-item">
+                        <span class="feature-icon"><i data-lucide="zap" style="width:22px;height:22px;stroke-width:1.6;"></i></span>
+                        <div class="feature-title">Instant &amp; Offline</div>
+                        <div class="feature-desc">Installable PWA that generates and scans QR codes without an internet connection.</div>
                     </div>
 
-                    <div class="feat-card">
-                        <div class="feat-icon-wrap">
-                            <i data-lucide="palette" style="width:16px;height:16px;"></i>
-                        </div>
-                        <div>
-                            <div class="feat-title">Color &amp; Styles</div>
-                            <div class="feat-desc">Custom colors, gradients, and six unique dot styles.</div>
-                        </div>
+                    <div class="feature-item">
+                        <span class="feature-icon"><i data-lucide="palette" style="width:22px;height:22px;stroke-width:1.6;"></i></span>
+                        <div class="feature-title">Gradients &amp; Dots</div>
+                        <div class="feature-desc">Solid colors, linear gradients, six dot styles, and center logo embedding.</div>
                     </div>
 
-                    <div class="feat-card">
-                        <div class="feat-icon-wrap">
-                            <i data-lucide="image" style="width:16px;height:16px;"></i>
-                        </div>
-                        <div>
-                            <div class="feat-title">Logo Embedding</div>
-                            <div class="feat-desc">Drop your brand logo right into the center of the QR.</div>
-                        </div>
+                    <div class="feature-item">
+                        <span class="feature-icon"><i data-lucide="file-down" style="width:22px;height:22px;stroke-width:1.6;"></i></span>
+                        <div class="feature-title">PNG &amp; SVG Export</div>
+                        <div class="feature-desc">Export crisp raster PNG or scalable vector SVG files ready for print or web.</div>
                     </div>
 
-                    <div class="feat-card">
-                        <div class="feat-icon-wrap">
-                            <i data-lucide="file-down" style="width:16px;height:16px;"></i>
-                        </div>
-                        <div>
-                            <div class="feat-title">PNG Download</div>
-                            <div class="feat-desc">Export crisp, high-quality PNG files, watermark-free.</div>
-                        </div>
+                    <div class="feature-item">
+                        <span class="feature-icon"><i data-lucide="scan-line" style="width:22px;height:22px;stroke-width:1.6;"></i></span>
+                        <div class="feature-title">Camera &amp; Image Scan</div>
+                        <div class="feature-desc">Read QR codes from your camera or local images with zero remote uploads.</div>
                     </div>
-
-                    <div class="feat-card feat-card--wide">
-                        <div class="feat-icon-wrap">
-                            <i data-lucide="shield-check" style="width:16px;height:16px;"></i>
-                        </div>
-                        <div>
-                            <div class="feat-title">100% Client-Side</div>
-                            <div class="feat-desc">No server, no database, no tracking. Your data never leaves your
-                                browser.</div>
-                        </div>
-                    </div>
-
                 </div>
             </div>
+        </section>
 
-            <div class="info-pill-tagline">
-                <span>Simple.</span><span class="sep">·</span><span>Clean.</span><span
-                    class="sep">·</span><span>Free.</span>
+        <!-- ── SHEET 3: FOOTER ── -->
+        <footer class="sheet sheet--gray sheet--footer">
+            <div class="sheet-inner footer-row">
+                <span>openQR · MIT License</span>
+                <span>Design &amp; Developed by <a href="https://raigenlabs.github.io" target="_blank" rel="noopener noreferrer">Raghvendra Sahu</a></span>
+                <span>© 2026 All rights reserved</span>
             </div>
+        </footer>
 
-        </div>
-    </section>
+    </div>
 
-    <!-- ── FOOTER ── -->
-    <footer class="site-footer">
-        <div class="footer-inner">
-            <div class="footer-logo">openQR</div>
-            <div class="footer-divider"></div>
-            <div class="footer-credit">
-                <span class="footer-label">Design &amp; Developed By</span>
-                <span class="footer-name"><a href="http://raigenlabs.github.io" style="text-decoration: none; color: inherit;">Raghvendra Sahu</a></span>
-            </div>
-            <div class="footer-copy">©2026 All rights reserved</div>
-        </div>
-    </footer>
-    <script src="script.js"></script>
+    <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
 </body>
 
 </html>

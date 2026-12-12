@@ -142,7 +142,8 @@ If not, open a new issue and include:
 - Group related styles together with a `/* ─── LABEL ─── */` comment
 
 **JavaScript**
-- Vanilla JS only — no transpiling, no modules
+- Vanilla JS only — no transpiling, no build step, no frameworks
+- Classic `<script defer>` modules under `js/` attaching to `window.OpenQR` (keeps `file://` compatibility)
 - `const` and `let` only — never `var`
 - Keep functions small and clearly named
 - Comment non-obvious logic

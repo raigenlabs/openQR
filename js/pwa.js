@@ -19,12 +19,11 @@
         }
     }
 
-    function markInstalled(installBtn, coffeeBtn) {
+    function markInstalled(installBtn) {
         try {
             global.localStorage.setItem(INSTALL_STORAGE_KEY, 'true');
         } catch (_) {}
         if (installBtn) installBtn.hidden = true;
-        if (coffeeBtn) coffeeBtn.hidden = false;
     }
 
     function updateOnlineIndicator() {
@@ -49,45 +48,44 @@
         });
 
         const installBtn = document.getElementById('installAppBtn');
-        const coffeeBtn = document.getElementById('buyCoffeeBtn');
-
-        if (isAppInstalled()) {
-            if (installBtn) installBtn.hidden = true;
-            if (coffeeBtn) coffeeBtn.hidden = false;
-        } else {
-            if (installBtn) installBtn.hidden = true;
-            if (coffeeBtn) coffeeBtn.hidden = false;
-        }
 
         global.addEventListener('beforeinstallprompt', (e) => {
             e.preventDefault();
             deferredPrompt = e;
             if (!isAppInstalled() && installBtn) {
                 installBtn.hidden = false;
-                if (coffeeBtn) coffeeBtn.hidden = true;
             }
         });
 
         global.addEventListener('appinstalled', () => {
             deferredPrompt = null;
-            markInstalled(installBtn, coffeeBtn);
+            markInstalled(installBtn);
             if (typeof onNotify === 'function') onNotify('openQR installed');
         });
 
         if (installBtn) {
+            installBtn.hidden = isAppInstalled();
+
             installBtn.addEventListener('click', async () => {
-                if (!deferredPrompt) return;
-                deferredPrompt.prompt();
-                try {
-                    const choice = await deferredPrompt.userChoice;
-                    if (choice && choice.outcome === 'accepted') {
-                        markInstalled(installBtn, coffeeBtn);
-                    } else {
-                        installBtn.hidden = true;
-                        if (coffeeBtn) coffeeBtn.hidden = false;
+                if (deferredPrompt) {
+                    deferredPrompt.prompt();
+                    try {
+                        const choice = await deferredPrompt.userChoice;
+                        if (choice && choice.outcome === 'accepted') {
+                            markInstalled(installBtn);
+                        }
+                    } finally {
+                        deferredPrompt = null;
                     }
-                } finally {
-                    deferredPrompt = null;
+                    return;
+                }
+
+                if (global.location.protocol === 'file:') {
+                    if (typeof onNotify === 'function') {
+                        onNotify('Serve over HTTPS or localhost to install openQR as an app');
+                    }
+                } else if (typeof onNotify === 'function') {
+                    onNotify('Use your browser menu (Install App / Add to Home Screen) to install');
                 }
             });
         }

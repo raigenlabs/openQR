@@ -11,6 +11,7 @@
 
     const SOLID_PRESETS = [
         '#1B1B1B',
+        '#FFFFFF',
         '#334155',
         '#2563EB',
         '#059669',
@@ -59,19 +60,19 @@
     }
 
     function checkContrast(state) {
-        const stageBg = '#FFFFFF';
+        const stageBg = '#E5E5E2';
         const minRatio = 3.0;
         if (state.colorMode === 'gradient') {
             const c1 = getContrastRatio(state.gradient.start, stageBg);
             const c2 = getContrastRatio(state.gradient.end, stageBg);
             if (c1 < minRatio || c2 < minRatio) {
-                return 'Low contrast gradient: light colors on white may be hard for cameras to scan.';
+                return 'Low contrast gradient: light colors on light grey may be hard for cameras to scan.';
             }
             return '';
         }
         const c = getContrastRatio(state.solidColor, stageBg);
         if (c < minRatio) {
-            return 'Low contrast color: darker foreground colors scan more reliably.';
+            return 'Low contrast color: light foreground colors may scan less reliably.';
         }
         return '';
     }
@@ -119,7 +120,7 @@
             cornersSquareOptions,
             cornersDotOptions,
             backgroundOptions: {
-                color: '#FFFFFF'
+                color: '#E5E5E2'
             },
             qrOptions: {
                 errorCorrectionLevel: state.logoSrc ? 'H' : 'M'

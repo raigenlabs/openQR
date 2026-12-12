@@ -17,12 +17,12 @@
                 document.documentElement.setAttribute('data-theme', theme);
                 var meta = document.querySelector('meta[name="theme-color"]');
                 if (meta) meta.setAttribute('content', theme === 'dark' ? '#181817' : '#EEEEEC');
-            } catch (e) {}
+            } catch (e) { }
         })();
     </script>
 
     <link rel="manifest" href="manifest.json" />
-    <link rel="icon" href="favicon.ico" type="image/x-icon" />
+    <link rel="icon" href="assets/icons/icon-192.png" type="image/x-icon" />
     <link rel="apple-touch-icon" href="assets/icons/icon-192.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -50,21 +50,18 @@
                 <div class="header-top-row">
                     <div class="header-row header-row--brand">
                         <a class="logo-mark" href="./" aria-label="openQR home">
+                            <img class="logo-icon" src="assets/icons/icon-512-maskable.png" alt="" width="18"
+                                height="18" />
                             <span>openQR</span>
                         </a>
-                        <span class="net-status" id="netStatus" data-online="true" aria-live="polite">
-                            <span class="net-dot" aria-hidden="true"></span>
-                            <span id="netStatusText">Online</span>
-                        </span>
-                    </div>
-
-                    <div class="header-row header-row--actions">
-                        <button class="pill-btn-light" id="installAppBtn" type="button" hidden>
+                        <button class="pill-btn-light" id="installAppBtn" type="button">
                             <i data-lucide="download" style="width:14px;height:14px;"></i>
                             <span>Install App</span>
                         </button>
+                    </div>
 
-                        <a class="pill-btn-light" id="buyCoffeeBtn" href="https://buymeacoffee.com/raigenlabs"
+                    <div class="header-row header-row--actions">
+                        <a class="pill-btn-light" id="buyCoffeeBtn" href="https://topmate.io/raigen/2455781"
                             target="_blank" rel="noopener noreferrer" aria-label="Buy me a coffee">
                             <i data-lucide="coffee" style="width:14px;height:14px;"></i>
                             <span>Buy Me a Coffee</span>
@@ -169,142 +166,172 @@
                                     <div class="qr-code-mount" id="qrCodeEl" hidden></div>
                                 </div>
 
-                            <div class="contrast-warning" id="contrastWarning" role="alert" hidden>
-                                <i data-lucide="alert-triangle" style="width:15px;height:15px;flex-shrink:0;margin-top:1px;"></i>
-                                <span id="contrastWarningText"></span>
-                            </div>
+                                <div class="contrast-warning" id="contrastWarning" role="alert" hidden>
+                                    <i data-lucide="alert-triangle"
+                                        style="width:15px;height:15px;flex-shrink:0;margin-top:1px;"></i>
+                                    <span id="contrastWarningText"></span>
+                                </div>
 
-                            <div class="export-bar">
-                                <div class="export-row">
-                                    <div class="format-switch" role="group" aria-label="Export format">
-                                        <button class="format-btn" type="button" data-format="png" aria-pressed="true">PNG</button>
-                                        <button class="format-btn" type="button" data-format="svg" aria-pressed="false">SVG</button>
+                                <div class="export-bar">
+                                    <div class="export-row">
+                                        <div class="format-switch" role="group" aria-label="Export format">
+                                            <button class="format-btn" type="button" data-format="png"
+                                                aria-pressed="true">PNG</button>
+                                            <button class="format-btn" type="button" data-format="svg"
+                                                aria-pressed="false">SVG</button>
+                                        </div>
+                                        <button class="pill-btn-dark" id="downloadMainBtn" type="button" disabled>
+                                            Download PNG
+                                        </button>
                                     </div>
-                                    <button class="pill-btn-dark" id="downloadMainBtn" type="button" disabled>
-                                        Download PNG
-                                    </button>
-                                </div>
-                                <div class="export-quick-row">
-                                    <button class="pill-btn-secondary" id="downloadPngBtn" type="button" disabled>
-                                        <i data-lucide="image" style="width:14px;height:14px;"></i>
-                                        <span>PNG</span>
-                                    </button>
-                                    <button class="pill-btn-secondary" id="downloadSvgBtn" type="button" disabled>
-                                        <i data-lucide="file-code" style="width:14px;height:14px;"></i>
-                                        <span>SVG</span>
-                                    </button>
-                                    <button class="pill-btn-secondary" id="shareBtn" type="button" disabled>
-                                        <i data-lucide="share-2" style="width:14px;height:14px;"></i>
-                                        <span>Share URL</span>
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Customization Panel -->
-                        <div class="controls-column">
-                            <div class="control-group">
-                                <div class="control-header">
-                                    <span class="control-label">Color Mode</span>
-                                    <div class="segmented-control" role="group" aria-label="Color mode">
-                                        <button class="seg-btn" id="modeSolidBtn" type="button" aria-pressed="true">Solid</button>
-                                        <button class="seg-btn" id="modeGradientBtn" type="button" aria-pressed="false">Gradient</button>
+                                    <div class="export-quick-row">
+                                        <button class="pill-btn-secondary" id="downloadPngBtn" type="button" disabled>
+                                            <i data-lucide="image" style="width:14px;height:14px;"></i>
+                                            <span>PNG</span>
+                                        </button>
+                                        <button class="pill-btn-secondary" id="downloadSvgBtn" type="button" disabled>
+                                            <i data-lucide="file-code" style="width:14px;height:14px;"></i>
+                                            <span>SVG</span>
+                                        </button>
+                                        <button class="pill-btn-secondary" id="shareBtn" type="button" disabled>
+                                            <i data-lucide="share-2" style="width:14px;height:14px;"></i>
+                                            <span>Share URL</span>
+                                        </button>
                                     </div>
                                 </div>
+                            </div>
 
-                                <div class="solid-panel" id="solidPanel">
-                                    <div class="swatch-row">
-                                        <button class="swatch sel" type="button" data-color="#1B1B1B" style="background:#1B1B1B" aria-label="Charcoal"></button>
-                                        <button class="swatch" type="button" data-color="#334155" style="background:#334155" aria-label="Slate"></button>
-                                        <button class="swatch" type="button" data-color="#2563EB" style="background:#2563EB" aria-label="Blue"></button>
-                                        <button class="swatch" type="button" data-color="#059669" style="background:#059669" aria-label="Emerald"></button>
-                                        <button class="swatch" type="button" data-color="#D97706" style="background:#D97706" aria-label="Amber"></button>
-                                        <button class="swatch" type="button" data-color="#DC2626" style="background:#DC2626" aria-label="Red"></button>
-                                        <button class="swatch" type="button" data-color="#7C3AED" style="background:#7C3AED" aria-label="Violet"></button>
-                                        <button class="swatch" type="button" data-color="#DB2777" style="background:#DB2777" aria-label="Pink"></button>
-                                        <label class="color-input-pill">
-                                            <input type="color" id="customColorPicker" value="#1B1B1B" aria-label="Custom solid color" />
-                                            <span>Custom</span>
+                            <!-- Customization Panel -->
+                            <div class="controls-column">
+                                <div class="control-group">
+                                    <div class="control-header">
+                                        <span class="control-label">Color Mode</span>
+                                        <div class="segmented-control" role="group" aria-label="Color mode">
+                                            <button class="seg-btn" id="modeSolidBtn" type="button"
+                                                aria-pressed="true">Solid</button>
+                                            <button class="seg-btn" id="modeGradientBtn" type="button"
+                                                aria-pressed="false">Gradient</button>
+                                        </div>
+                                    </div>
+
+                                    <div class="solid-panel" id="solidPanel">
+                                        <div class="swatch-row">
+                                            <button class="swatch sel" type="button" data-color="#1B1B1B"
+                                                style="background:#1B1B1B" aria-label="Charcoal"></button>
+                                            <button class="swatch" type="button" data-color="#FFFFFF"
+                                                style="background:#FFFFFF" aria-label="White"></button>
+                                            <button class="swatch" type="button" data-color="#334155"
+                                                style="background:#334155" aria-label="Slate"></button>
+                                            <button class="swatch" type="button" data-color="#2563EB"
+                                                style="background:#2563EB" aria-label="Blue"></button>
+                                            <button class="swatch" type="button" data-color="#059669"
+                                                style="background:#059669" aria-label="Emerald"></button>
+                                            <button class="swatch" type="button" data-color="#D97706"
+                                                style="background:#D97706" aria-label="Amber"></button>
+                                            <button class="swatch" type="button" data-color="#DC2626"
+                                                style="background:#DC2626" aria-label="Red"></button>
+                                            <button class="swatch" type="button" data-color="#7C3AED"
+                                                style="background:#7C3AED" aria-label="Violet"></button>
+                                            <button class="swatch" type="button" data-color="#DB2777"
+                                                style="background:#DB2777" aria-label="Pink"></button>
+                                            <label class="color-input-pill">
+                                                <input type="color" id="customColorPicker" value="#1B1B1B"
+                                                    aria-label="Custom solid color" />
+                                                <span>Custom</span>
+                                            </label>
+                                        </div>
+                                    </div>
+
+                                    <div class="gradient-panel" id="gradientPanel" hidden>
+                                        <div class="gradient-presets">
+                                            <button class="grad-preset-btn sel" type="button" data-start="#4F46E5"
+                                                data-end="#06B6D4" data-rot="45">
+                                                <span class="grad-dot"
+                                                    style="background:linear-gradient(45deg,#4F46E5,#06B6D4)"></span>
+                                                <span>Indigo → Cyan</span>
+                                            </button>
+                                            <button class="grad-preset-btn" type="button" data-start="#7C3AED"
+                                                data-end="#EC4899" data-rot="45">
+                                                <span class="grad-dot"
+                                                    style="background:linear-gradient(45deg,#7C3AED,#EC4899)"></span>
+                                                <span>Purple → Pink</span>
+                                            </button>
+                                            <button class="grad-preset-btn" type="button" data-start="#2563EB"
+                                                data-end="#7C3AED" data-rot="135">
+                                                <span class="grad-dot"
+                                                    style="background:linear-gradient(135deg,#2563EB,#7C3AED)"></span>
+                                                <span>Blue → Violet</span>
+                                            </button>
+                                            <button class="grad-preset-btn" type="button" data-start="#059669"
+                                                data-end="#0891B2" data-rot="90">
+                                                <span class="grad-dot"
+                                                    style="background:linear-gradient(90deg,#059669,#0891B2)"></span>
+                                                <span>Emerald → Cyan</span>
+                                            </button>
+                                            <button class="grad-preset-btn" type="button" data-start="#EA580C"
+                                                data-end="#DB2777" data-rot="45">
+                                                <span class="grad-dot"
+                                                    style="background:linear-gradient(45deg,#EA580C,#DB2777)"></span>
+                                                <span>Orange → Pink</span>
+                                            </button>
+                                        </div>
+
+                                        <div class="gradient-pickers-row">
+                                            <label class="color-input-pill">
+                                                <input type="color" id="gradStartPicker" value="#4F46E5"
+                                                    aria-label="Gradient start color" />
+                                                <span>Start</span>
+                                            </label>
+                                            <label class="color-input-pill">
+                                                <input type="color" id="gradEndPicker" value="#06B6D4"
+                                                    aria-label="Gradient end color" />
+                                                <span>End</span>
+                                            </label>
+                                        </div>
+
+                                        <div class="rotation-row" role="group" aria-label="Gradient direction">
+                                            <button class="rot-btn" type="button" data-rot="0">0°</button>
+                                            <button class="rot-btn sel" type="button" data-rot="45">45°</button>
+                                            <button class="rot-btn" type="button" data-rot="90">90°</button>
+                                            <button class="rot-btn" type="button" data-rot="135">135°</button>
+                                            <button class="rot-btn" type="button" data-rot="180">180°</button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="control-group">
+                                    <div class="control-header">
+                                        <span class="control-label">Dot Style</span>
+                                    </div>
+                                    <div class="dot-grid" role="group" aria-label="QR dot style">
+                                        <button class="dot-opt sel" type="button" data-style="rounded">Rounded</button>
+                                        <button class="dot-opt" type="button" data-style="square">Square</button>
+                                        <button class="dot-opt" type="button" data-style="dots">Dots</button>
+                                        <button class="dot-opt" type="button" data-style="classy">Classy</button>
+                                        <button class="dot-opt" type="button"
+                                            data-style="classy-rounded">Classy+</button>
+                                        <button class="dot-opt" type="button" data-style="extra-rounded">Extra</button>
+                                    </div>
+                                </div>
+
+                                <div class="control-group">
+                                    <div class="control-header">
+                                        <span class="control-label">Center Logo</span>
+                                    </div>
+                                    <div class="logo-row">
+                                        <label class="file-pill-label">
+                                            <i data-lucide="image-plus" style="width:14px;height:14px;"></i>
+                                            <span>Upload Logo</span>
+                                            <input type="file" id="logoFileInput" accept="image/*" />
                                         </label>
-                                    </div>
-                                </div>
-
-                                <div class="gradient-panel" id="gradientPanel" hidden>
-                                    <div class="gradient-presets">
-                                        <button class="grad-preset-btn sel" type="button" data-start="#4F46E5" data-end="#06B6D4" data-rot="45">
-                                            <span class="grad-dot" style="background:linear-gradient(45deg,#4F46E5,#06B6D4)"></span>
-                                            <span>Indigo → Cyan</span>
-                                        </button>
-                                        <button class="grad-preset-btn" type="button" data-start="#7C3AED" data-end="#EC4899" data-rot="45">
-                                            <span class="grad-dot" style="background:linear-gradient(45deg,#7C3AED,#EC4899)"></span>
-                                            <span>Purple → Pink</span>
-                                        </button>
-                                        <button class="grad-preset-btn" type="button" data-start="#2563EB" data-end="#7C3AED" data-rot="135">
-                                            <span class="grad-dot" style="background:linear-gradient(135deg,#2563EB,#7C3AED)"></span>
-                                            <span>Blue → Violet</span>
-                                        </button>
-                                        <button class="grad-preset-btn" type="button" data-start="#059669" data-end="#0891B2" data-rot="90">
-                                            <span class="grad-dot" style="background:linear-gradient(90deg,#059669,#0891B2)"></span>
-                                            <span>Emerald → Cyan</span>
-                                        </button>
-                                        <button class="grad-preset-btn" type="button" data-start="#EA580C" data-end="#DB2777" data-rot="45">
-                                            <span class="grad-dot" style="background:linear-gradient(45deg,#EA580C,#DB2777)"></span>
-                                            <span>Orange → Pink</span>
-                                        </button>
-                                    </div>
-
-                                    <div class="gradient-pickers-row">
-                                        <label class="color-input-pill">
-                                            <input type="color" id="gradStartPicker" value="#4F46E5" aria-label="Gradient start color" />
-                                            <span>Start</span>
-                                        </label>
-                                        <label class="color-input-pill">
-                                            <input type="color" id="gradEndPicker" value="#06B6D4" aria-label="Gradient end color" />
-                                            <span>End</span>
-                                        </label>
-                                    </div>
-
-                                    <div class="rotation-row" role="group" aria-label="Gradient direction">
-                                        <button class="rot-btn" type="button" data-rot="0">0°</button>
-                                        <button class="rot-btn sel" type="button" data-rot="45">45°</button>
-                                        <button class="rot-btn" type="button" data-rot="90">90°</button>
-                                        <button class="rot-btn" type="button" data-rot="135">135°</button>
-                                        <button class="rot-btn" type="button" data-rot="180">180°</button>
+                                        <div class="logo-thumb-wrap" id="logoThumbWrap" hidden>
+                                            <img id="logoPreview" alt="Uploaded logo preview" />
+                                            <button class="text-link-btn" id="clearLogoBtn"
+                                                type="button">Remove</button>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
-
-                            <div class="control-group">
-                                <div class="control-header">
-                                    <span class="control-label">Dot Style</span>
-                                </div>
-                                <div class="dot-grid" role="group" aria-label="QR dot style">
-                                    <button class="dot-opt sel" type="button" data-style="rounded">Rounded</button>
-                                    <button class="dot-opt" type="button" data-style="square">Square</button>
-                                    <button class="dot-opt" type="button" data-style="dots">Dots</button>
-                                    <button class="dot-opt" type="button" data-style="classy">Classy</button>
-                                    <button class="dot-opt" type="button" data-style="classy-rounded">Classy+</button>
-                                    <button class="dot-opt" type="button" data-style="extra-rounded">Extra</button>
-                                </div>
-                            </div>
-
-                            <div class="control-group">
-                                <div class="control-header">
-                                    <span class="control-label">Center Logo</span>
-                                </div>
-                                <div class="logo-row">
-                                    <label class="file-pill-label">
-                                        <i data-lucide="image-plus" style="width:14px;height:14px;"></i>
-                                        <span>Upload Logo</span>
-                                        <input type="file" id="logoFileInput" accept="image/*" />
-                                    </label>
-                                    <div class="logo-thumb-wrap" id="logoThumbWrap" hidden>
-                                        <img id="logoPreview" alt="Uploaded logo preview" />
-                                        <button class="text-link-btn" id="clearLogoBtn" type="button">Remove</button>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
                         </div>
                     </div>
                 </div>
@@ -331,7 +358,8 @@
                                     <i data-lucide="video-off" style="width:14px;height:14px;"></i>
                                     <span>Stop Camera</span>
                                 </button>
-                                <select class="camera-select" id="cameraSelect" aria-label="Select camera" hidden></select>
+                                <select class="camera-select" id="cameraSelect" aria-label="Select camera"
+                                    hidden></select>
                             </div>
                         </div>
 
@@ -359,8 +387,8 @@
                                 <i data-lucide="copy" style="width:14px;height:14px;"></i>
                                 <span>Copy Result</span>
                             </button>
-                            <a class="pill-btn-secondary" id="openScanLinkBtn" target="_blank"
-                                rel="noopener noreferrer" hidden>
+                            <a class="pill-btn-secondary" id="openScanLinkBtn" target="_blank" rel="noopener noreferrer"
+                                hidden>
                                 <i data-lucide="external-link" style="width:14px;height:14px;"></i>
                                 <span>Open Link</span>
                             </a>
@@ -379,7 +407,8 @@
                         Everything you need, <span class="soft">nothing tracking you.</span>
                     </h2>
                     <p class="info-sub">
-                        OpenQR generates and reads QR codes directly inside your browser. No ads, no accounts, no watermarks, and no server uploads.
+                        OpenQR generates and reads QR codes directly inside your browser. No ads, no accounts, no
+                        watermarks, and no server uploads.
                     </p>
                 </div>
 
@@ -389,27 +418,35 @@
 
                 <div class="features-grid">
                     <div class="feature-item">
-                        <span class="feature-icon"><i data-lucide="zap" style="width:22px;height:22px;stroke-width:1.6;"></i></span>
+                        <span class="feature-icon"><i data-lucide="zap"
+                                style="width:22px;height:22px;stroke-width:1.6;"></i></span>
                         <div class="feature-title">Instant &amp; Offline</div>
-                        <div class="feature-desc">Installable PWA that generates and scans QR codes without an internet connection.</div>
+                        <div class="feature-desc">Installable PWA that generates and scans QR codes without an internet
+                            connection.</div>
                     </div>
 
                     <div class="feature-item">
-                        <span class="feature-icon"><i data-lucide="palette" style="width:22px;height:22px;stroke-width:1.6;"></i></span>
+                        <span class="feature-icon"><i data-lucide="palette"
+                                style="width:22px;height:22px;stroke-width:1.6;"></i></span>
                         <div class="feature-title">Gradients &amp; Dots</div>
-                        <div class="feature-desc">Solid colors, linear gradients, six dot styles, and center logo embedding.</div>
+                        <div class="feature-desc">Solid colors, linear gradients, six dot styles, and center logo
+                            embedding.</div>
                     </div>
 
                     <div class="feature-item">
-                        <span class="feature-icon"><i data-lucide="file-down" style="width:22px;height:22px;stroke-width:1.6;"></i></span>
+                        <span class="feature-icon"><i data-lucide="file-down"
+                                style="width:22px;height:22px;stroke-width:1.6;"></i></span>
                         <div class="feature-title">PNG &amp; SVG Export</div>
-                        <div class="feature-desc">Export crisp raster PNG or scalable vector SVG files ready for print or web.</div>
+                        <div class="feature-desc">Export crisp raster PNG or scalable vector SVG files ready for print
+                            or web.</div>
                     </div>
 
                     <div class="feature-item">
-                        <span class="feature-icon"><i data-lucide="scan-line" style="width:22px;height:22px;stroke-width:1.6;"></i></span>
+                        <span class="feature-icon"><i data-lucide="scan-line"
+                                style="width:22px;height:22px;stroke-width:1.6;"></i></span>
                         <div class="feature-title">Camera &amp; Image Scan</div>
-                        <div class="feature-desc">Read QR codes from your camera or local images with zero remote uploads.</div>
+                        <div class="feature-desc">Read QR codes from your camera or local images with zero remote
+                            uploads.</div>
                     </div>
                 </div>
             </div>
@@ -419,7 +456,8 @@
         <footer class="sheet sheet--gray sheet--footer">
             <div class="sheet-inner footer-row">
                 <span>openQR · MIT License</span>
-                <span>Design &amp; Developed by <a href="https://raigenlabs.github.io" target="_blank" rel="noopener noreferrer">Raghvendra Sahu</a></span>
+                <span>Design &amp; Developed by <a href="https://raigenlabs.github.io" target="_blank"
+                        rel="noopener noreferrer">Raghvendra Sahu</a></span>
                 <span>© 2026 All rights reserved</span>
             </div>
         </footer>

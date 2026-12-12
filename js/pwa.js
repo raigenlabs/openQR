@@ -54,6 +54,9 @@
         if (isAppInstalled()) {
             if (installBtn) installBtn.hidden = true;
             if (coffeeBtn) coffeeBtn.hidden = false;
+        } else {
+            if (installBtn) installBtn.hidden = true;
+            if (coffeeBtn) coffeeBtn.hidden = false;
         }
 
         global.addEventListener('beforeinstallprompt', (e) => {
@@ -79,10 +82,12 @@
                     const choice = await deferredPrompt.userChoice;
                     if (choice && choice.outcome === 'accepted') {
                         markInstalled(installBtn, coffeeBtn);
+                    } else {
+                        installBtn.hidden = true;
+                        if (coffeeBtn) coffeeBtn.hidden = false;
                     }
                 } finally {
                     deferredPrompt = null;
-                    installBtn.hidden = true;
                 }
             });
         }

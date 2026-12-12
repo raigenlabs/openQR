@@ -73,10 +73,40 @@
         if (shareBtn) shareBtn.disabled = !hasData;
     }
 
+    function openResultSection() {
+        const section = document.getElementById('qrResultSection');
+        if (!section) return;
+        if (section.hidden) {
+            section.hidden = false;
+            requestAnimationFrame(() => {
+                requestAnimationFrame(() => {
+                    section.classList.add('is-visible');
+                });
+            });
+        }
+    }
+
+    function closeResultSection() {
+        const section = document.getElementById('qrResultSection');
+        if (!section) return;
+        section.classList.remove('is-visible');
+        section.hidden = true;
+    }
+
     function renderQRCode() {
         const mountEl = document.getElementById('qrCodeEl');
         const placeholderEl = document.getElementById('qrPlaceholder');
         const stageEl = document.getElementById('qrStage');
+
+        if (!state.data || !state.data.trim()) {
+            closeResultSection();
+            OpenQR.generator.render(state, mountEl, placeholderEl, stageEl);
+            updateContrastBanner();
+            updateActionButtons();
+            return;
+        }
+
+        openResultSection();
 
         try {
             OpenQR.generator.render(state, mountEl, placeholderEl, stageEl);

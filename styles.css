@@ -10,6 +10,11 @@
     box-sizing: border-box;
     margin: 0;
     padding: 0;
+    -webkit-tap-highlight-color: transparent;
+}
+
+[hidden] {
+    display: none !important;
 }
 
 :root,
@@ -105,8 +110,31 @@ select {
     font-family: inherit;
 }
 
+button,
+a,
+.mode-tab,
+.pill-btn-light,
+.pill-btn-dark,
+.pill-btn-secondary,
+.dot-opt,
+.rot-btn,
+.seg-btn,
+.format-btn,
+.grad-preset-btn,
+.swatch,
+.file-pill-label,
+.text-link-btn {
+    -webkit-tap-highlight-color: transparent;
+    text-decoration: none;
+    user-select: none;
+}
+
+:focus {
+    outline: none;
+}
+
 :focus-visible {
-    outline: 2px solid var(--focus-ring);
+    outline: 1.5px solid var(--focus-ring);
     outline-offset: 2px;
 }
 
@@ -176,7 +204,15 @@ select {
 /* ─── HEADER ─── */
 .site-header {
     max-width: var(--content);
-    margin: 0 auto clamp(32px, 5vw, 56px);
+    margin: 0 auto clamp(28px, 4.5vw, 48px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+}
+
+.header-top-row {
+    width: 100%;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -184,10 +220,12 @@ select {
     flex-wrap: wrap;
 }
 
-.brand-group {
+.header-row {
     display: flex;
     align-items: center;
+    justify-content: center;
     gap: 10px;
+    flex-wrap: wrap;
 }
 
 .logo-mark {
@@ -464,9 +502,28 @@ select {
     color: var(--text);
     font-size: 11.5px;
     font-weight: 500;
-    text-decoration: underline;
+    text-decoration: none;
     cursor: pointer;
     flex-shrink: 0;
+    opacity: 0.85;
+    transition: opacity 0.15s ease;
+}
+
+.text-link-btn:hover {
+    opacity: 1;
+}
+
+.qr-result-section {
+    opacity: 0;
+    transform: translateY(-12px);
+    transition:
+        opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.qr-result-section.is-visible {
+    opacity: 1;
+    transform: translateY(0);
 }
 
 .generator-grid {
@@ -1125,7 +1182,8 @@ select {
 }
 
 .footer-row a:hover {
-    text-decoration: underline;
+    opacity: 0.75;
+    text-decoration: none;
 }
 
 /* ─── TOASTS ─── */
@@ -1172,6 +1230,13 @@ select {
 @media (max-width: 720px) {
     .scanner-grid {
         grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 640px) {
+    .header-top-row {
+        flex-direction: column;
+        align-items: center;
     }
 }
 

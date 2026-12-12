@@ -47,17 +47,52 @@
         <!-- ── SHEET 1: HEADER & WORKSPACE ── -->
         <section class="sheet sheet--gray sheet--hero">
             <header class="site-header">
-                <div class="brand-group">
-                    <a class="logo-mark" href="./" aria-label="openQR home">
-                        <span>openQR</span>
-                    </a>
-                    <span class="net-status" id="netStatus" data-online="true" aria-live="polite">
-                        <span class="net-dot" aria-hidden="true"></span>
-                        <span id="netStatusText">Online</span>
-                    </span>
+                <div class="header-top-row">
+                    <div class="header-row header-row--brand">
+                        <a class="logo-mark" href="./" aria-label="openQR home">
+                            <span>openQR</span>
+                        </a>
+                        <span class="net-status" id="netStatus" data-online="true" aria-live="polite">
+                            <span class="net-dot" aria-hidden="true"></span>
+                            <span id="netStatusText">Online</span>
+                        </span>
+                    </div>
+
+                    <div class="header-row header-row--actions">
+                        <button class="pill-btn-light" id="installAppBtn" type="button" hidden>
+                            <i data-lucide="download" style="width:14px;height:14px;"></i>
+                            <span>Install App</span>
+                        </button>
+
+                        <a class="pill-btn-light" id="buyCoffeeBtn" href="https://buymeacoffee.com/raigenlabs"
+                            target="_blank" rel="noopener noreferrer" aria-label="Buy me a coffee" hidden>
+                            <i data-lucide="coffee" style="width:14px;height:14px;"></i>
+                            <span>Buy Me a Coffee</span>
+                        </a>
+
+                        <button class="pill-btn-light pill-btn-light--icon" id="themeToggleBtn" type="button"
+                            aria-label="Switch to dark theme" aria-pressed="false">
+                            <span data-theme-icon="moon">
+                                <i data-lucide="moon" style="width:14px;height:14px;"></i>
+                            </span>
+                            <span data-theme-icon="sun" style="display:none;">
+                                <i data-lucide="sun" style="width:14px;height:14px;"></i>
+                            </span>
+                        </button>
+
+                        <a class="pill-btn-light" href="https://github.com/raigenlabs/openQR" target="_blank"
+                            rel="noopener noreferrer" aria-label="openQR on GitHub">
+                            <i data-lucide="github" style="width:14px;height:14px;"></i>
+                            <span class="gh-divider" aria-hidden="true"></span>
+                            <span class="star-row">
+                                <i data-lucide="star" style="width:12px;height:12px;"></i>
+                                <span id="starCount">0</span>
+                            </span>
+                        </a>
+                    </div>
                 </div>
 
-                <nav class="mode-nav" role="tablist" aria-label="Workspace mode">
+                <nav class="header-row mode-nav" role="tablist" aria-label="Workspace mode">
                     <button class="mode-tab" id="tabGenerate" role="tab" type="button" aria-selected="true"
                         aria-controls="generatePanel">
                         <i data-lucide="qr-code" style="width:14px;height:14px;"></i>
@@ -69,33 +104,6 @@
                         <span>Scan</span>
                     </button>
                 </nav>
-
-                <div class="header-actions">
-                    <button class="pill-btn-light" id="installAppBtn" type="button" hidden>
-                        <i data-lucide="download" style="width:14px;height:14px;"></i>
-                        <span>Install App</span>
-                    </button>
-
-                    <button class="pill-btn-light pill-btn-light--icon" id="themeToggleBtn" type="button"
-                        aria-label="Switch to dark theme" aria-pressed="false">
-                        <span data-theme-icon="moon">
-                            <i data-lucide="moon" style="width:14px;height:14px;"></i>
-                        </span>
-                        <span data-theme-icon="sun" style="display:none;">
-                            <i data-lucide="sun" style="width:14px;height:14px;"></i>
-                        </span>
-                    </button>
-
-                    <a class="pill-btn-light" href="https://github.com/raigenlabs/openQR" target="_blank"
-                        rel="noopener noreferrer" aria-label="openQR on GitHub">
-                        <i data-lucide="github" style="width:14px;height:14px;"></i>
-                        <span class="gh-divider" aria-hidden="true"></span>
-                        <span class="star-row">
-                            <i data-lucide="star" style="width:12px;height:12px;"></i>
-                            <span id="starCount">0</span>
-                        </span>
-                    </a>
-                </div>
             </header>
 
             <main class="sheet-inner">
@@ -123,42 +131,43 @@
                         <button class="text-link-btn" id="clearSharedBtn" type="button">Clear URL params</button>
                     </div>
 
-                    <div class="generator-grid">
-                        <!-- Preview & Export -->
-                        <div class="preview-column">
-                            <div class="qr-stage" id="qrStage">
-                                <div class="qr-placeholder" id="qrPlaceholder">
-                                    <div class="ph-grid" aria-hidden="true">
-                                        <div class="ph-cell"></div>
-                                        <div class="ph-cell"></div>
-                                        <div class="ph-cell" style="opacity:0"></div>
-                                        <div class="ph-cell"></div>
-                                        <div class="ph-cell"></div>
-                                        <div class="ph-cell"></div>
-                                        <div class="ph-cell" style="opacity:0"></div>
-                                        <div class="ph-cell"></div>
-                                        <div class="ph-cell" style="opacity:0"></div>
-                                        <div class="ph-cell"></div>
-                                        <div class="ph-cell" style="opacity:0"></div>
-                                        <div class="ph-cell"></div>
-                                        <div class="ph-cell"></div>
-                                        <div class="ph-cell"></div>
-                                        <div class="ph-cell" style="opacity:0"></div>
-                                        <div class="ph-cell"></div>
-                                        <div class="ph-cell" style="opacity:0"></div>
-                                        <div class="ph-cell"></div>
-                                        <div class="ph-cell" style="opacity:0"></div>
-                                        <div class="ph-cell"></div>
-                                        <div class="ph-cell"></div>
-                                        <div class="ph-cell"></div>
-                                        <div class="ph-cell" style="opacity:0"></div>
-                                        <div class="ph-cell"></div>
-                                        <div class="ph-cell"></div>
+                    <div class="qr-result-section" id="qrResultSection" hidden>
+                        <div class="generator-grid">
+                            <!-- Preview & Export -->
+                            <div class="preview-column">
+                                <div class="qr-stage" id="qrStage">
+                                    <div class="qr-placeholder" id="qrPlaceholder" hidden>
+                                        <div class="ph-grid" aria-hidden="true">
+                                            <div class="ph-cell"></div>
+                                            <div class="ph-cell"></div>
+                                            <div class="ph-cell" style="opacity:0"></div>
+                                            <div class="ph-cell"></div>
+                                            <div class="ph-cell"></div>
+                                            <div class="ph-cell"></div>
+                                            <div class="ph-cell" style="opacity:0"></div>
+                                            <div class="ph-cell"></div>
+                                            <div class="ph-cell" style="opacity:0"></div>
+                                            <div class="ph-cell"></div>
+                                            <div class="ph-cell" style="opacity:0"></div>
+                                            <div class="ph-cell"></div>
+                                            <div class="ph-cell"></div>
+                                            <div class="ph-cell"></div>
+                                            <div class="ph-cell" style="opacity:0"></div>
+                                            <div class="ph-cell"></div>
+                                            <div class="ph-cell" style="opacity:0"></div>
+                                            <div class="ph-cell"></div>
+                                            <div class="ph-cell" style="opacity:0"></div>
+                                            <div class="ph-cell"></div>
+                                            <div class="ph-cell"></div>
+                                            <div class="ph-cell"></div>
+                                            <div class="ph-cell" style="opacity:0"></div>
+                                            <div class="ph-cell"></div>
+                                            <div class="ph-cell"></div>
+                                        </div>
+                                        <p>QR Preview</p>
                                     </div>
-                                    <p>QR Preview</p>
+                                    <div class="qr-code-mount" id="qrCodeEl" hidden></div>
                                 </div>
-                                <div class="qr-code-mount" id="qrCodeEl" hidden></div>
-                            </div>
 
                             <div class="contrast-warning" id="contrastWarning" role="alert" hidden>
                                 <i data-lucide="alert-triangle" style="width:15px;height:15px;flex-shrink:0;margin-top:1px;"></i>
@@ -295,6 +304,7 @@
                                     </div>
                                 </div>
                             </div>
+                        </div>
                         </div>
                     </div>
                 </div>

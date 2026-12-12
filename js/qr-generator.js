@@ -78,57 +78,62 @@
 
     function buildQrOptions(state) {
         const isGradient = state.colorMode === 'gradient';
-        const rad = ((Number(state.gradient.rotation) || 0) * Math.PI) / 180;
-        const gradientConfig = isGradient
-            ? {
+        const rad = ((Number(state.gradient && state.gradient.rotation) || 0) * Math.PI) / 180;
+        const startColor = (state.gradient && state.gradient.start) || '#4F46E5';
+        const endColor = (state.gradient && state.gradient.end) || '#06B6D4';
+        const baseColor = isGradient ? startColor : (state.solidColor || '#1B1B1B');
+
+        const dotsOptions = {
+            type: state.dotStyle || 'rounded',
+            color: baseColor
+        };
+        const cornersSquareOptions = {
+            type: 'extra-rounded',
+            color: baseColor
+        };
+        const cornersDotOptions = {
+            type: 'dot',
+            color: baseColor
+        };
+
+        if (isGradient) {
+            const gradientConfig = {
                 type: 'linear',
                 rotation: rad,
                 colorStops: [
-                    { offset: 0, color: state.gradient.start },
-                    { offset: 1, color: state.gradient.end }
+                    { offset: 0, color: startColor },
+                    { offset: 1, color: endColor }
                 ]
-            }
-            : undefined;
-
-        const baseColor = isGradient ? state.gradient.start : state.solidColor;
+            };
+            dotsOptions.gradient = gradientConfig;
+            cornersSquareOptions.gradient = gradientConfig;
+            cornersDotOptions.gradient = gradientConfig;
+        }
 
         const opts = {
             width: 280,
             height: 280,
             type: 'canvas',
             data: state.data,
-            dotsOptions: {
-                type: state.dotStyle,
-                color: baseColor,
-                gradient: gradientConfig
-            },
-            cornersSquareOptions: {
-                type: 'extra-rounded',
-                color: baseColor,
-                gradient: gradientConfig
-            },
-            cornersDotOptions: {
-                type: 'dot',
-                color: baseColor,
-                gradient: gradientConfig
-            },
+            dotsOptions,
+            cornersSquareOptions,
+            cornersDotOptions,
             backgroundOptions: {
                 color: '#FFFFFF'
             },
             qrOptions: {
                 errorCorrectionLevel: state.logoSrc ? 'H' : 'M'
+            },
+            imageOptions: {
+                hideBackgroundDots: true,
+                crossOrigin: 'anonymous',
+                margin: 6,
+                imageSize: 0.28
             }
         };
 
         if (state.logoSrc) {
             opts.image = state.logoSrc;
-            opts.imageOptions = {
-                crossOrigin: 'anonymous',
-                margin: 6,
-                imageSize: 0.28
-            };
-        } else {
-            opts.image = undefined;
         }
 
         return opts;
@@ -137,12 +142,12 @@
     let instance = null;
 
     function render(state, mountEl, placeholderEl, stageEl) {
-        if (!mountEl || !placeholderEl) return null;
+        if (!mountEl) return null;
 
         if (!state.data || !state.data.trim()) {
             mountEl.innerHTML = '';
             mountEl.hidden = true;
-            placeholderEl.hidden = false;
+            if (placeholderEl) placeholderEl.hidden = true;
             instance = null;
             return null;
         }
@@ -151,7 +156,7 @@
             throw new Error('QRCodeStyling library is not loaded.');
         }
 
-        placeholderEl.hidden = true;
+        if (placeholderEl) placeholderEl.hidden = true;
         mountEl.hidden = false;
 
         if (stageEl) {
@@ -159,6 +164,7 @@
         }
 
         const opts = buildQrOptions(state);
+        const isGradient = state.colorMode === 'gradient';
 
         if (!instance) {
             mountEl.innerHTML = '';

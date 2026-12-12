@@ -3,6 +3,30 @@
 
     let deferredPrompt = null;
 
+    const INSTALL_STORAGE_KEY = 'openqr-installed';
+
+    function isAppInstalled() {
+        if (global.matchMedia && global.matchMedia('(display-mode: standalone)').matches) {
+            return true;
+        }
+        if (global.navigator && global.navigator.standalone === true) {
+            return true;
+        }
+        try {
+            return global.localStorage.getItem(INSTALL_STORAGE_KEY) === 'true';
+        } catch (_) {
+            return false;
+        }
+    }
+
+    function markInstalled(installBtn, coffeeBtn) {
+        try {
+            global.localStorage.setItem(INSTALL_STORAGE_KEY, 'true');
+        } catch (_) {}
+        if (installBtn) installBtn.hidden = true;
+        if (coffeeBtn) coffeeBtn.hidden = false;
+    }
+
     function updateOnlineIndicator() {
         const badge = document.getElementById('netStatus');
         const label = document.getElementById('netStatusText');
@@ -25,20 +49,25 @@
         });
 
         const installBtn = document.getElementById('installAppBtn');
+        const coffeeBtn = document.getElementById('buyCoffeeBtn');
+
+        if (isAppInstalled()) {
+            if (installBtn) installBtn.hidden = true;
+            if (coffeeBtn) coffeeBtn.hidden = false;
+        }
 
         global.addEventListener('beforeinstallprompt', (e) => {
             e.preventDefault();
             deferredPrompt = e;
-            if (installBtn) {
+            if (!isAppInstalled() && installBtn) {
                 installBtn.hidden = false;
+                if (coffeeBtn) coffeeBtn.hidden = true;
             }
         });
 
         global.addEventListener('appinstalled', () => {
             deferredPrompt = null;
-            if (installBtn) {
-                installBtn.hidden = true;
-            }
+            markInstalled(installBtn, coffeeBtn);
             if (typeof onNotify === 'function') onNotify('openQR installed');
         });
 
@@ -47,7 +76,10 @@
                 if (!deferredPrompt) return;
                 deferredPrompt.prompt();
                 try {
-                    await deferredPrompt.userChoice;
+                    const choice = await deferredPrompt.userChoice;
+                    if (choice && choice.outcome === 'accepted') {
+                        markInstalled(installBtn, coffeeBtn);
+                    }
                 } finally {
                     deferredPrompt = null;
                     installBtn.hidden = true;

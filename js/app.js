@@ -14,6 +14,8 @@
             end: '#06B6D4',
             rotation: 45
         },
+        backgroundMode: 'transparent',
+        backgroundColor: '#FFFFFF',
         logoSrc: null,
         exportFormat: 'png'
     };
@@ -131,8 +133,20 @@
 
         const customSolid = document.getElementById('customColorPicker');
         if (customSolid) customSolid.value = state.solidColor;
-        document.querySelectorAll('.swatch').forEach((sw) => {
+        document.querySelectorAll('.swatch:not(.bg-swatch)').forEach((sw) => {
             sw.classList.toggle('sel', sw.dataset.color.toLowerCase() === state.solidColor.toLowerCase());
+        });
+
+        const customBg = document.getElementById('customBgColorPicker');
+        if (customBg && state.backgroundMode === 'solid') {
+            customBg.value = state.backgroundColor;
+        }
+        document.querySelectorAll('.bg-swatch').forEach((sw) => {
+            if (state.backgroundMode === 'transparent') {
+                sw.classList.toggle('sel', sw.dataset.bg === 'transparent');
+            } else {
+                sw.classList.toggle('sel', sw.dataset.bg.toLowerCase() === state.backgroundColor.toLowerCase());
+            }
         });
 
         const gradStart = document.getElementById('gradStartPicker');
@@ -179,16 +193,43 @@
         }
     }
 
-    function stopScannerCamera() {
-        const videoEl = document.getElementById('scannerVideo');
+    function syncCameraControlsUI(camState) {
+        const st = camState || OpenQR.scanner.getState();
         const stageEl = document.getElementById('scannerStage');
-        const startBtn = document.getElementById('startCameraBtn');
-        const stopBtn = document.getElementById('stopCameraBtn');
+        const toggleBtn = document.getElementById('cameraToggleBtn');
+        const switchBtn = document.getElementById('switchCameraBtn');
 
-        OpenQR.scanner.stopCamera(videoEl);
-        if (stageEl) stageEl.classList.remove('active');
-        if (startBtn) startBtn.hidden = false;
-        if (stopBtn) stopBtn.hidden = true;
+        if (stageEl) {
+            stageEl.classList.toggle('active', Boolean(st.isActive));
+            stageEl.classList.toggle('is-switching', Boolean(st.isSwitching));
+        }
+
+        if (toggleBtn) {
+            toggleBtn.setAttribute('aria-pressed', String(Boolean(st.isActive)));
+            const label = st.isActive ? 'Stop camera' : 'Start camera';
+            toggleBtn.setAttribute('aria-label', label);
+            toggleBtn.setAttribute('title', label);
+            toggleBtn.disabled = Boolean(st.isSwitching);
+
+            const onIcon = toggleBtn.querySelector('[data-cam-icon="on"]');
+            const offIcon = toggleBtn.querySelector('[data-cam-icon="off"]');
+            if (onIcon && offIcon) {
+                onIcon.style.display = st.isActive ? 'none' : 'inline-flex';
+                offIcon.style.display = st.isActive ? 'inline-flex' : 'none';
+            }
+        }
+
+        if (switchBtn) {
+            const canSwitch = Boolean(st.isActive) && Array.isArray(st.availableCameras) && st.availableCameras.length > 1;
+            switchBtn.hidden = !canSwitch;
+            switchBtn.disabled = Boolean(st.isSwitching);
+            switchBtn.classList.toggle('is-switching', Boolean(st.isSwitching));
+        }
+    }
+
+    function stopScannerCamera() {
+        OpenQR.scanner.cleanupCamera();
+        syncCameraControlsUI();
     }
 
     function showScanResult(text) {
@@ -221,58 +262,29 @@
         errorBox.hidden = false;
     }
 
-    async function populateCameraList() {
-        const select = document.getElementById('cameraSelect');
-        if (!select) return;
-
-        try {
-            const cameras = await OpenQR.scanner.listCameras();
-            select.innerHTML = '';
-            if (cameras.length <= 1) {
-                select.hidden = true;
-                return;
-            }
-            cameras.forEach((cam, idx) => {
-                const opt = document.createElement('option');
-                opt.value = cam.deviceId;
-                opt.textContent = cam.label || `Camera ${idx + 1}`;
-                select.appendChild(opt);
-            });
-            select.hidden = false;
-        } catch (_) {
-            select.hidden = true;
-        }
-    }
-
-    async function startScannerCamera(deviceId) {
+    async function startScannerCamera() {
         const videoEl = document.getElementById('scannerVideo');
-        const stageEl = document.getElementById('scannerStage');
-        const startBtn = document.getElementById('startCameraBtn');
-        const stopBtn = document.getElementById('stopCameraBtn');
         const errorBox = document.getElementById('scanErrorBox');
 
         if (errorBox) errorBox.hidden = true;
 
         try {
-            await OpenQR.scanner.startCamera(
+            await OpenQR.scanner.startCamera({
                 videoEl,
-                deviceId,
-                (decoded) => {
-                    stopScannerCamera();
+                onResult: (decoded) => {
+                    syncCameraControlsUI();
                     showScanResult(decoded);
                     showToast('QR code decoded');
                 },
-                (errMsg) => {
-                    stopScannerCamera();
+                onError: (errMsg) => {
+                    syncCameraControlsUI();
                     showScanError(errMsg);
-                }
-            );
-            if (stageEl) stageEl.classList.add('active');
-            if (startBtn) startBtn.hidden = true;
-            if (stopBtn) stopBtn.hidden = false;
-            await populateCameraList();
+                },
+                onStateChange: syncCameraControlsUI
+            });
+            syncCameraControlsUI();
         } catch (err) {
-            stopScannerCamera();
+            syncCameraControlsUI();
             showScanError(err.message || 'Unable to start camera.');
         }
     }
@@ -335,7 +347,7 @@
             });
         }
 
-        document.querySelectorAll('.swatch').forEach((sw) => {
+        document.querySelectorAll('.swatch:not(.bg-swatch)').forEach((sw) => {
             sw.addEventListener('click', () => {
                 state.colorMode = 'solid';
                 state.solidColor = sw.dataset.color;
@@ -343,6 +355,30 @@
                 renderQRCode();
             });
         });
+
+        document.querySelectorAll('.bg-swatch').forEach((sw) => {
+            sw.addEventListener('click', () => {
+                const bg = sw.dataset.bg;
+                if (bg === 'transparent') {
+                    state.backgroundMode = 'transparent';
+                } else {
+                    state.backgroundMode = 'solid';
+                    state.backgroundColor = bg;
+                }
+                syncControlsUI();
+                renderQRCode();
+            });
+        });
+
+        const customBg = document.getElementById('customBgColorPicker');
+        if (customBg) {
+            customBg.addEventListener('input', (e) => {
+                state.backgroundMode = 'solid';
+                state.backgroundColor = e.target.value;
+                syncControlsUI();
+                renderQRCode();
+            });
+        }
 
         const customSolid = document.getElementById('customColorPicker');
         if (customSolid) {
@@ -497,26 +533,34 @@
     }
 
     function initScannerEvents() {
-        const startBtn = document.getElementById('startCameraBtn');
-        const stopBtn = document.getElementById('stopCameraBtn');
-        const cameraSelect = document.getElementById('cameraSelect');
+        const toggleBtn = document.getElementById('cameraToggleBtn');
+        const switchBtn = document.getElementById('switchCameraBtn');
         const imageInput = document.getElementById('scanImageInput');
         const dropzone = document.getElementById('scanDropzone');
         const copyBtn = document.getElementById('copyScanBtn');
 
-        if (startBtn) {
-            startBtn.addEventListener('click', () => {
-                const chosen = cameraSelect && !cameraSelect.hidden ? cameraSelect.value : undefined;
-                startScannerCamera(chosen);
+        if (toggleBtn) {
+            toggleBtn.addEventListener('click', () => {
+                const st = OpenQR.scanner.getState();
+                if (st.isSwitching) return;
+                if (st.isActive) {
+                    stopScannerCamera();
+                } else {
+                    startScannerCamera();
+                }
             });
         }
-        if (stopBtn) {
-            stopBtn.addEventListener('click', stopScannerCamera);
-        }
-        if (cameraSelect) {
-            cameraSelect.addEventListener('change', () => {
-                if (OpenQR.scanner.isRunning()) {
-                    startScannerCamera(cameraSelect.value);
+
+        if (switchBtn) {
+            switchBtn.addEventListener('click', async () => {
+                const errorBox = document.getElementById('scanErrorBox');
+                if (errorBox) errorBox.hidden = true;
+                try {
+                    await OpenQR.scanner.switchCamera();
+                    syncCameraControlsUI();
+                } catch (err) {
+                    syncCameraControlsUI();
+                    showScanError(err.message || 'Unable to switch camera.');
                 }
             });
         }
@@ -590,6 +634,8 @@
         if (incoming.colorMode) state.colorMode = incoming.colorMode;
         if (incoming.solidColor) state.solidColor = incoming.solidColor;
         if (incoming.gradient) state.gradient = incoming.gradient;
+        if (incoming.backgroundMode) state.backgroundMode = incoming.backgroundMode;
+        if (incoming.backgroundColor) state.backgroundColor = incoming.backgroundColor;
 
         const inputEl = document.getElementById('qrDataInput');
         if (inputEl) inputEl.value = state.data;

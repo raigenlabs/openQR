@@ -35,6 +35,10 @@
             params.set('color', state.solidColor);
         }
 
+        if (state.backgroundMode === 'solid' && isValidHex(state.backgroundColor)) {
+            params.set('bg', state.backgroundColor);
+        }
+
         base.search = params.toString();
         const urlString = base.toString();
 
@@ -89,6 +93,14 @@
                     result.colorMode = 'solid';
                     result.solidColor = color;
                 }
+            }
+
+            const bg = params.get('bg');
+            if (bg === 'transparent') {
+                result.backgroundMode = 'transparent';
+            } else if (isValidHex(bg)) {
+                result.backgroundMode = 'solid';
+                result.backgroundColor = bg;
             }
 
             return result;

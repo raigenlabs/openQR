@@ -21,6 +21,16 @@
         '#DB2777'
     ];
 
+    const BACKGROUND_PRESETS = [
+        '#FFFFFF',
+        '#F3F4F6',
+        '#1F2937',
+        '#000000',
+        '#DBEAFE',
+        '#DCFCE7',
+        '#FEF3C7'
+    ];
+
     const DOT_STYLES = [
         { value: 'rounded', label: 'Rounded' },
         { value: 'square', label: 'Square' },
@@ -60,19 +70,23 @@
     }
 
     function checkContrast(state) {
-        const stageBg = '#E5E5E2';
+        if (state.backgroundMode !== 'solid' || !state.backgroundColor) {
+            return '';
+        }
+
+        const bg = state.backgroundColor;
         const minRatio = 3.0;
         if (state.colorMode === 'gradient') {
-            const c1 = getContrastRatio(state.gradient.start, stageBg);
-            const c2 = getContrastRatio(state.gradient.end, stageBg);
+            const c1 = getContrastRatio(state.gradient.start, bg);
+            const c2 = getContrastRatio(state.gradient.end, bg);
             if (c1 < minRatio || c2 < minRatio) {
-                return 'Low contrast gradient: light colors on light grey may be hard for cameras to scan.';
+                return 'Low contrast between gradient foreground and background colors may make scanning unreliable.';
             }
             return '';
         }
-        const c = getContrastRatio(state.solidColor, stageBg);
+        const c = getContrastRatio(state.solidColor, bg);
         if (c < minRatio) {
-            return 'Low contrast color: light foreground colors may scan less reliably.';
+            return 'Low contrast between foreground and background colors may make scanning unreliable.';
         }
         return '';
     }
@@ -120,7 +134,8 @@
             cornersSquareOptions,
             cornersDotOptions,
             backgroundOptions: {
-                color: '#E5E5E2'
+                round: 0,
+                color: state.backgroundMode === 'solid' ? (state.backgroundColor || '#FFFFFF') : ''
             },
             qrOptions: {
                 errorCorrectionLevel: state.logoSrc ? 'H' : 'M'
@@ -198,6 +213,7 @@
     global.OpenQR.generator = {
         GRADIENT_PRESETS,
         SOLID_PRESETS,
+        BACKGROUND_PRESETS,
         DOT_STYLES,
         checkContrast,
         render,

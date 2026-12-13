@@ -316,6 +316,43 @@
 
                                 <div class="control-group">
                                     <div class="control-header">
+                                        <span class="control-label">Background Color</span>
+                                    </div>
+                                    <div class="swatch-row" role="group" aria-label="QR background color">
+                                        <button class="swatch swatch--checker bg-swatch sel" type="button"
+                                            data-bg="transparent" aria-label="Transparent background"
+                                            title="Transparent"></button>
+                                        <button class="swatch bg-swatch" type="button" data-bg="#FFFFFF"
+                                            style="background:#FFFFFF" aria-label="White background"
+                                            title="White"></button>
+                                        <button class="swatch bg-swatch" type="button" data-bg="#F3F4F6"
+                                            style="background:#F3F4F6" aria-label="Light Gray background"
+                                            title="Light Gray"></button>
+                                        <button class="swatch bg-swatch" type="button" data-bg="#1F2937"
+                                            style="background:#1F2937" aria-label="Dark Gray background"
+                                            title="Dark Gray"></button>
+                                        <button class="swatch bg-swatch" type="button" data-bg="#000000"
+                                            style="background:#000000" aria-label="Black background"
+                                            title="Black"></button>
+                                        <button class="swatch bg-swatch" type="button" data-bg="#DBEAFE"
+                                            style="background:#DBEAFE" aria-label="Light Blue background"
+                                            title="Light Blue"></button>
+                                        <button class="swatch bg-swatch" type="button" data-bg="#DCFCE7"
+                                            style="background:#DCFCE7" aria-label="Light Green background"
+                                            title="Light Green"></button>
+                                        <button class="swatch bg-swatch" type="button" data-bg="#FEF3C7"
+                                            style="background:#FEF3C7" aria-label="Light Yellow background"
+                                            title="Light Yellow"></button>
+                                        <label class="color-input-pill">
+                                            <input type="color" id="customBgColorPicker" value="#FFFFFF"
+                                                aria-label="Custom background color" />
+                                            <span>Custom</span>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="control-group">
+                                    <div class="control-header">
                                         <span class="control-label">Center Logo</span>
                                     </div>
                                     <div class="logo-row">
@@ -349,17 +386,21 @@
                                     <span>Camera stays off until you start scanning.</span>
                                 </div>
                             </div>
-                            <div class="scanner-actions">
-                                <button class="pill-btn-dark" id="startCameraBtn" type="button">
-                                    <i data-lucide="video" style="width:14px;height:14px;"></i>
-                                    <span>Start Camera</span>
+                            <div class="camera-controls" role="group" aria-label="Camera controls">
+                                <button class="cam-circle-btn cam-circle-btn--primary" id="cameraToggleBtn"
+                                    type="button" aria-label="Start camera" aria-pressed="false"
+                                    title="Start camera">
+                                    <span data-cam-icon="on">
+                                        <i data-lucide="video" style="width:20px;height:20px;"></i>
+                                    </span>
+                                    <span data-cam-icon="off" style="display:none;">
+                                        <i data-lucide="video-off" style="width:20px;height:20px;"></i>
+                                    </span>
                                 </button>
-                                <button class="pill-btn-secondary" id="stopCameraBtn" type="button" hidden>
-                                    <i data-lucide="video-off" style="width:14px;height:14px;"></i>
-                                    <span>Stop Camera</span>
+                                <button class="cam-circle-btn cam-circle-btn--secondary" id="switchCameraBtn"
+                                    type="button" aria-label="Switch camera" title="Switch camera" hidden>
+                                    <i data-lucide="refresh-cw" style="width:18px;height:18px;"></i>
                                 </button>
-                                <select class="camera-select" id="cameraSelect" aria-label="Select camera"
-                                    hidden></select>
                             </div>
                         </div>
 

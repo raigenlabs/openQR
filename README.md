@@ -30,11 +30,12 @@ Generate customizable QR codes (solid or linear gradient, 6 dot styles, center l
 | Feature | Details |
 |---|---|
 | ⚡ Instant generation | QR codes render in real-time as you type |
-| 🎨 Solid & Gradient colors | 8 solid presets, 5 linear gradient presets, custom color pickers, rotation angles, and low-contrast warnings |
+| 🎨 Solid & Gradient colors | 9 solid presets (including white), 5 linear gradient presets, custom color pickers, rotation angles, and contrast warnings |
+| ⬜ Background color | Independent transparent default, 7 background presets, and custom background color picker |
 | 🔵 Dot styles | 6 styles — Rounded, Square, Dots, Classy, Classy+, Extra-Rounded |
 | 🖼 Logo embedding | Upload any image and embed it in the center of the QR |
 | 📥 PNG & SVG export | Export raster PNG or scalable vector SVG with descriptive filenames, watermark-free |
-| 📷 QR Scanner / Reader | Scan via live camera (with device switching) or local image upload (PNG, JPG, JPEG, WEBP) |
+| 📷 QR Scanner / Reader | Unified camera toggle + front/rear camera switching or local image upload (PNG, JPG, JPEG, WEBP) |
 | 🔗 Share via URL | Encode QR content and styling into shareable query parameters without a backend |
 | 🌗 Dark & Light theme | System-aware theme with manual toggle and `localStorage` persistence |
 | 📱 Installable PWA | Self-hosted dependencies and service worker caching for offline generation and image scanning |
@@ -113,7 +114,6 @@ openQR
 ├── CONTRIBUTING.md
 ├── LICENSE
 ├── README.md
-├── favicon.ico
 ├── index.html
 ├── manifest.json
 ├── offline.html
@@ -121,6 +121,11 @@ openQR
 ├── styles.css
 ├── wireframe.tldr
 ├── assets/
+│   ├── github-stats/
+│   │   ├── star-history-dark.svg
+│   │   ├── star-history.json
+│   │   ├── star-history.svg
+│   │   └── stargazers.svg
 │   ├── icons/
 │   │   ├── icon-192.png
 │   │   ├── icon-512-maskable.png
@@ -129,6 +134,11 @@ openQR
 │       ├── jsQR.min.js
 │       ├── lucide.min.js
 │       └── qr-code-styling.js
+├── .github/
+│   ├── scripts/
+│   │   └── update-stargazers.mjs
+│   └── workflows/
+│       └── update-stargazers.yml
 └── js/
     ├── app.js
     ├── pwa.js
@@ -141,14 +151,26 @@ openQR
 
 ---
 
-## Roadmap
+## Stargazers
 
-- [x] SVG export support
-- [x] Gradient QR color options
-- [x] QR code scanning / reader mode (camera & image upload)
-- [x] Share via URL (encode data in query string)
-- [x] Dark / light theme toggle
-- [x] PWA support (offline-first with self-hosted dependencies)
+Thank you to everyone who stars openQR. Your support motivates us to keep building.
+
+[![Stargazers](assets/github-stats/stargazers.svg)](https://github.com/raigenlabs/openQR/stargazers)
+
+## Star History
+
+<a href="https://www.star-history.com/#raigenlabs/openQR&Date">
+  <picture>
+    <source
+      media="(prefers-color-scheme: dark)"
+      srcset="assets/github-stats/star-history-dark.svg"
+    />
+    <img
+      alt="Star history of openQR"
+      src="assets/github-stats/star-history.svg"
+    />
+  </picture>
+</a>
 
 ---
 

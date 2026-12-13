@@ -6,7 +6,6 @@ const PRECACHE_ASSETS = [
     './offline.html',
     './styles.css',
     './manifest.json',
-    './favicon.ico',
     './assets/libraries/qr-code-styling.js',
     './assets/libraries/jsQR.min.js',
     './assets/libraries/lucide.min.js',

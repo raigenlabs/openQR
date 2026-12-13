@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="708" height="120" viewBox="0 0 708 120" role="img" aria-label="Stargazers of raigenlabs/openQR">
+  <defs></defs>
+  <rect width="708" height="120" rx="16" fill="#FBFBFB" stroke="#DCDCD9" stroke-width="1"/>
+  <text x="24" y="32" font-family="system-ui,-apple-system,sans-serif" font-size="14" font-weight="600" fill="#1C1C1C">raigenlabs/openQR Stargazers</text>
+  <text x="684" y="32" text-anchor="end" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="600" fill="#2563EB">★ 4 (+4 more)</text>
+  <text x="354" y="78" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" fill="#707070">No stargazers yet — be the first to star!</text>
+</svg>

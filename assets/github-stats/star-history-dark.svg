@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="300" viewBox="0 0 760 300" role="img" aria-label="Star history of raigenlabs/openQR">
+  <rect width="760" height="300" rx="16" fill="#181817" stroke="#2E2E2C" stroke-width="1"/>
+  <text x="56" y="30" font-family="system-ui,-apple-system,sans-serif" font-size="14" font-weight="600" fill="#F2F2F0">raigenlabs/openQR — Star History</text>
+  <text x="732" y="30" text-anchor="end" font-family="system-ui,-apple-system,sans-serif" font-size="12" font-weight="600" fill="#60A5FA">4 stars (2026-12-13)</text>
+  <line x1="56" y1="256.0" x2="732" y2="256.0" stroke="#2A2A28" stroke-width="1"/>
+  <text x="46" y="260.0" text-anchor="end" font-family="system-ui,-apple-system,sans-serif" font-size="11" fill="#9E9E9A">0</text>
+  <line x1="56" y1="206.0" x2="732" y2="206.0" stroke="#2A2A28" stroke-width="1"/>
+  <text x="46" y="210.0" text-anchor="end" font-family="system-ui,-apple-system,sans-serif" font-size="11" fill="#9E9E9A">1</text>
+  <line x1="56" y1="156.0" x2="732" y2="156.0" stroke="#2A2A28" stroke-width="1"/>
+  <text x="46" y="160.0" text-anchor="end" font-family="system-ui,-apple-system,sans-serif" font-size="11" fill="#9E9E9A">3</text>
+  <line x1="56" y1="106.0" x2="732" y2="106.0" stroke="#2A2A28" stroke-width="1"/>
+  <text x="46" y="110.0" text-anchor="end" font-family="system-ui,-apple-system,sans-serif" font-size="11" fill="#9E9E9A">4</text>
+  <line x1="56" y1="56.0" x2="732" y2="56.0" stroke="#2A2A28" stroke-width="1"/>
+  <text x="46" y="60.0" text-anchor="end" font-family="system-ui,-apple-system,sans-serif" font-size="11" fill="#9E9E9A">5</text>
+  
+  
+  <circle cx="394.0" cy="96.0" r="4" fill="#60A5FA" stroke="#181817" stroke-width="2"><title>2026-12-13: 4 stars</title></circle>
+  <text x="394.0" y="284" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11" fill="#9E9E9A">2026-12-13</text>
+</svg>

@@ -2,7 +2,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="760" height="300" viewBox="0 0 760 300" role="img" aria-label="Star history of raigenlabs/openQR">
   <rect width="760" height="300" rx="16" fill="#FBFBFB" stroke="#DCDCD9" stroke-width="1"/>
   <text x="56" y="30" font-family="system-ui,-apple-system,sans-serif" font-size="14" font-weight="600" fill="#1C1C1C">raigenlabs/openQR — Star History</text>
-  <text x="732" y="30" text-anchor="end" font-family="system-ui,-apple-system,sans-serif" font-size="12" font-weight="600" fill="#2563EB">5 stars (2026-12-24)</text>
+  <text x="732" y="30" text-anchor="end" font-family="system-ui,-apple-system,sans-serif" font-size="12" font-weight="600" fill="#2563EB">5 stars (2026-12-25)</text>
   <line x1="56" y1="256.0" x2="732" y2="256.0" stroke="#EEEEEC" stroke-width="1"/>
   <text x="46" y="260.0" text-anchor="end" font-family="system-ui,-apple-system,sans-serif" font-size="11" fill="#707070">0</text>
   <line x1="56" y1="206.0" x2="732" y2="206.0" stroke="#EEEEEC" stroke-width="1"/>
@@ -13,21 +13,22 @@
   <text x="46" y="110.0" text-anchor="end" font-family="system-ui,-apple-system,sans-serif" font-size="11" fill="#707070">4</text>
   <line x1="56" y1="56.0" x2="732" y2="56.0" stroke="#EEEEEC" stroke-width="1"/>
   <text x="46" y="60.0" text-anchor="end" font-family="system-ui,-apple-system,sans-serif" font-size="11" fill="#707070">5</text>
-  <path d="M56.0,96.0 L117.5,96.0 L178.9,96.0 L240.4,96.0 L301.8,96.0 L363.3,96.0 L424.7,56.0 L486.2,56.0 L547.6,56.0 L609.1,56.0 L670.5,56.0 L732.0,56.0 L732.0,256.0 L56.0,256.0 Z" fill="rgba(37, 99, 235, 0.10)"/>
-  <path d="M56.0,96.0 L117.5,96.0 L178.9,96.0 L240.4,96.0 L301.8,96.0 L363.3,96.0 L424.7,56.0 L486.2,56.0 L547.6,56.0 L609.1,56.0 L670.5,56.0 L732.0,56.0" fill="none" stroke="#2563EB" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M56.0,96.0 L112.3,96.0 L168.7,96.0 L225.0,96.0 L281.3,96.0 L337.7,96.0 L394.0,56.0 L450.3,56.0 L506.7,56.0 L563.0,56.0 L619.3,56.0 L675.7,56.0 L732.0,56.0 L732.0,256.0 L56.0,256.0 Z" fill="rgba(37, 99, 235, 0.10)"/>
+  <path d="M56.0,96.0 L112.3,96.0 L168.7,96.0 L225.0,96.0 L281.3,96.0 L337.7,96.0 L394.0,56.0 L450.3,56.0 L506.7,56.0 L563.0,56.0 L619.3,56.0 L675.7,56.0 L732.0,56.0" fill="none" stroke="#2563EB" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
   <circle cx="56.0" cy="96.0" r="4" fill="#2563EB" stroke="#FBFBFB" stroke-width="2"><title>2026-12-13: 4 stars</title></circle>
-  <circle cx="117.5" cy="96.0" r="4" fill="#2563EB" stroke="#FBFBFB" stroke-width="2"><title>2026-12-14: 4 stars</title></circle>
-  <circle cx="178.9" cy="96.0" r="4" fill="#2563EB" stroke="#FBFBFB" stroke-width="2"><title>2026-12-15: 4 stars</title></circle>
-  <circle cx="240.4" cy="96.0" r="4" fill="#2563EB" stroke="#FBFBFB" stroke-width="2"><title>2026-12-16: 4 stars</title></circle>
-  <circle cx="301.8" cy="96.0" r="4" fill="#2563EB" stroke="#FBFBFB" stroke-width="2"><title>2026-12-17: 4 stars</title></circle>
-  <circle cx="363.3" cy="96.0" r="4" fill="#2563EB" stroke="#FBFBFB" stroke-width="2"><title>2026-12-18: 4 stars</title></circle>
-  <circle cx="424.7" cy="56.0" r="4" fill="#2563EB" stroke="#FBFBFB" stroke-width="2"><title>2026-12-19: 5 stars</title></circle>
-  <circle cx="486.2" cy="56.0" r="4" fill="#2563EB" stroke="#FBFBFB" stroke-width="2"><title>2026-12-20: 5 stars</title></circle>
-  <circle cx="547.6" cy="56.0" r="4" fill="#2563EB" stroke="#FBFBFB" stroke-width="2"><title>2026-12-21: 5 stars</title></circle>
-  <circle cx="609.1" cy="56.0" r="4" fill="#2563EB" stroke="#FBFBFB" stroke-width="2"><title>2026-12-22: 5 stars</title></circle>
-  <circle cx="670.5" cy="56.0" r="4" fill="#2563EB" stroke="#FBFBFB" stroke-width="2"><title>2026-12-23: 5 stars</title></circle>
-  <circle cx="732.0" cy="56.0" r="4" fill="#2563EB" stroke="#FBFBFB" stroke-width="2"><title>2026-12-24: 5 stars</title></circle>
+  <circle cx="112.3" cy="96.0" r="4" fill="#2563EB" stroke="#FBFBFB" stroke-width="2"><title>2026-12-14: 4 stars</title></circle>
+  <circle cx="168.7" cy="96.0" r="4" fill="#2563EB" stroke="#FBFBFB" stroke-width="2"><title>2026-12-15: 4 stars</title></circle>
+  <circle cx="225.0" cy="96.0" r="4" fill="#2563EB" stroke="#FBFBFB" stroke-width="2"><title>2026-12-16: 4 stars</title></circle>
+  <circle cx="281.3" cy="96.0" r="4" fill="#2563EB" stroke="#FBFBFB" stroke-width="2"><title>2026-12-17: 4 stars</title></circle>
+  <circle cx="337.7" cy="96.0" r="4" fill="#2563EB" stroke="#FBFBFB" stroke-width="2"><title>2026-12-18: 4 stars</title></circle>
+  <circle cx="394.0" cy="56.0" r="4" fill="#2563EB" stroke="#FBFBFB" stroke-width="2"><title>2026-12-19: 5 stars</title></circle>
+  <circle cx="450.3" cy="56.0" r="4" fill="#2563EB" stroke="#FBFBFB" stroke-width="2"><title>2026-12-20: 5 stars</title></circle>
+  <circle cx="506.7" cy="56.0" r="4" fill="#2563EB" stroke="#FBFBFB" stroke-width="2"><title>2026-12-21: 5 stars</title></circle>
+  <circle cx="563.0" cy="56.0" r="4" fill="#2563EB" stroke="#FBFBFB" stroke-width="2"><title>2026-12-22: 5 stars</title></circle>
+  <circle cx="619.3" cy="56.0" r="4" fill="#2563EB" stroke="#FBFBFB" stroke-width="2"><title>2026-12-23: 5 stars</title></circle>
+  <circle cx="675.7" cy="56.0" r="4" fill="#2563EB" stroke="#FBFBFB" stroke-width="2"><title>2026-12-24: 5 stars</title></circle>
+  <circle cx="732.0" cy="56.0" r="4" fill="#2563EB" stroke="#FBFBFB" stroke-width="2"><title>2026-12-25: 5 stars</title></circle>
   <text x="56.0" y="284" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11" fill="#707070">2026-12-13</text>
-  <text x="363.3" y="284" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11" fill="#707070">2026-12-18</text>
-  <text x="732.0" y="284" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11" fill="#707070">2026-12-24</text>
+  <text x="394.0" y="284" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11" fill="#707070">2026-12-19</text>
+  <text x="732.0" y="284" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11" fill="#707070">2026-12-25</text>
 </svg>
